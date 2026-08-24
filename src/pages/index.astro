@@ -4,183 +4,651 @@ import Hero from "../components/Hero.astro";
 import Faq from "../components/Faq.astro";
 import SeoSchema from "../components/SeoSchema.astro";
 
-const phoneDigits = "375333515926";
+const phonePrimary = "375333515926";
+const phoneSecondary = "375447490690";
+
+const telegramUrl = "https://t.me/arturkurashas";
+const whatsappUrl = "https://wa.me/375333515926";
+const viberUrl = "viber://chat?number=%2B375333515926";
 ---
 
 <Layout
-  title="Такси в Нарочи — Минск, аэропорт, Мядель | Нарочь Такси"
-  description="Такси в Нарочи и Мядельском районе. Трансфер Нарочь — Минск от 220 BYN, поездки в аэропорт, санатории и другие города Беларуси. Заказ по телефону или в мессенджере."
+  title="Такси Нарочь — заказать такси в Нарочи | Минск, аэропорт, санатории"
+  description="Такси в Нарочи и трансферы из Нарочи в Минск, Национальный аэропорт и другие города Беларуси. Поездки по Нарочи, в санатории и Мядель. Заказ заранее по телефону и в мессенджерах."
 >
+  <SeoSchema />
 
   <Hero
-    title="Такси в Нарочи — поездки по району и трансферы в Минск"
-    description="Такси по к.п. Нарочь и Мядельскому району. Трансферы в Минск и Национальный аэропорт, поездки в санатории, Мядель, Поставы, Вилейку и другие города Беларуси."
-    badge="Такси в Нарочи"
+    title="Такси в Нарочи — поездки по Нарочи и трансферы по Беларуси"
+    description="Такси по курортному посёлку Нарочь, поездки в Мядель и другие города, трансферы в Минск и Национальный аэропорт, поездки в санатории."
+    badge="Такси Нарочь"
   />
 
-  <!-- Преимущества: чистая структура заголовков без лишних h3 -->
-  <section class="features" aria-label="Преимущества нашей службы такси">
+  <!-- Быстрый заказ -->
+  <section class="quick-order" aria-label="Заказать такси в Нарочи">
     <div class="container">
-      <h2 class="section-title">Почему выбирают нас</h2>
-      <div class="site-grid">
-        <div
-          class="site-card"
-          style="background: #ffffff; border-bottom-color: var(--brand-orange);"
-        >
-          <p class="card-title">Безупречная чистота</p>
+      <div class="quick-order-inner">
+        <div class="quick-order-text">
+          <p class="eyebrow">Заказать такси</p>
+          <h2>Нужно такси в Нарочи?</h2>
           <p>
-            Мы тщательно следим за состоянием автомобилей. Вас всегда ждет
-            аккуратный, идеально прибранный салон с исправно работающим
-            кондиционером.
+            Позвоните или напишите нам в удобном мессенджере.
+            Междугороднюю поездку можно заказать заранее.
           </p>
         </div>
-        <div
-          class="site-card"
-          style="background: #ffffff; border-bottom-color: var(--brand-orange);"
-        >
-          <p class="card-title">Забота и помощь</p>
+
+        <div class="quick-order-actions">
+          <a
+            href={`tel:+${phonePrimary}`}
+            class="quick-btn quick-btn-primary"
+            aria-label="Позвонить и заказать такси"
+          >
+            📞 Позвонить
+          </a>
+
+          <a
+            href={whatsappUrl}
+            class="quick-btn quick-btn-whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Написать в WhatsApp"
+          >
+            WhatsApp
+          </a>
+
+          <a
+            href={telegramUrl}
+            class="quick-btn quick-btn-telegram"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Написать в Telegram"
+          >
+            Telegram
+          </a>
+
+          <a
+            href={viberUrl}
+            class="quick-btn quick-btn-viber"
+            aria-label="Написать в Viber"
+          >
+            Viber
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Основные услуги -->
+  <section class="services" aria-labelledby="services-title">
+    <div class="container">
+      <h2 id="services-title" class="section-title">
+        Такси и трансферы в Нарочи
+      </h2>
+
+      <p class="section-intro">
+        Выполняем поездки по курортному посёлку Нарочь и междугородние
+        трансферы. Можно заказать автомобиль заранее для поездки из Нарочи
+        в Минск, аэропорт, санаторий или другой город.
+      </p>
+
+      <div class="service-grid">
+        <a href="/taxi-naroch-minsk" class="service-card">
+          <span class="service-icon">🚕</span>
+          <h3>Нарочь — Минск</h3>
           <p>
-            Водитель обязательно поможет вам аккуратно загрузить и достать
-            тяжелые чемоданы, сумки или дорожные вещи.
+            Такси из Нарочи в Минск и обратно. Заберём от дома,
+            гостиницы, санатория или другого удобного адреса.
+          </p>
+          <span class="service-link">Подробнее →</span>
+        </a>
+
+        <a href="/taxi-naroch-minsk" class="service-card">
+          <span class="service-icon">✈️</span>
+          <h3>Нарочь — аэропорт Минск</h3>
+          <p>
+            Трансфер в Национальный аэропорт Минск. Можно заранее
+            согласовать дату и время поездки.
+          </p>
+          <span class="service-link">Подробнее →</span>
+        </a>
+
+        <a href="/sanatorii" class="service-card">
+          <span class="service-icon">🏨</span>
+          <h3>Такси в санатории</h3>
+          <p>
+            Поездки из Минска, аэропорта и Нарочи до санаториев
+            курортной зоны Нарочь.
+          </p>
+          <span class="service-link">Санатории →</span>
+        </a>
+
+        <a href="/prigorod" class="service-card">
+          <span class="service-icon">📍</span>
+          <h3>Нарочь и пригород</h3>
+          <p>
+            Поездки в Мядель, Поставы, Вилейку и другие населённые
+            пункты Мядельского района и Беларуси.
+          </p>
+          <span class="service-link">Направления →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Преимущества -->
+  <section class="features" aria-labelledby="features-title">
+    <div class="container">
+      <h2 id="features-title" class="section-title">
+        Почему выбирают наше такси
+      </h2>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🚗</div>
+          <h3>Комфортный универсал</h3>
+          <p>
+            Автомобиль подходит для поездок до 4 пассажиров и имеет
+            вместительный багажник.
           </p>
         </div>
-        <div
-          class="site-card"
-          style="background: #ffffff; border-bottom-color: var(--brand-orange);"
-        >
-          <p class="card-title">Безопасность в пути</p>
+
+        <div class="feature-card">
+          <div class="feature-icon">🧳</div>
+          <h3>Багаж и велосипед</h3>
           <p>
-            Профессиональный подход к дороге и исключительно спокойный,
-            аккуратный стиль вождения для вашего максимального уюта и
-            безопасности.
+            Можно взять с собой дорожные вещи и велосипед.
+            Возможность перевозки лучше согласовать при заказе.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📅</div>
+          <h3>Заказ заранее</h3>
+          <p>
+            Междугороднюю поездку можно забронировать заранее,
+            указав дату, время и адрес подачи.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <h3>Удобная оплата</h3>
+          <p>
+            Оплатить поездку можно наличными или банковской картой.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="prices" id="tariffs">
+  <!-- Маршруты и цены -->
+  <section class="prices" id="tariffs" aria-labelledby="prices-title">
     <div class="container">
-      <h2 class="section-title">Маршруты и цены на трансфер</h2>
+      <h2 id="prices-title" class="section-title">
+        Популярные маршруты и цены
+      </h2>
+
+      <p class="section-intro">
+        Ниже указаны ориентировочные цены на популярные направления.
+        Точную стоимость поездки уточняйте при заказе.
+      </p>
+
       <div class="table-responsive">
         <table class="price-table">
           <thead>
             <tr>
-              <th>Маршрут (туда или обратно)</th>
-              <th>Класс авто</th>
+              <th>Маршрут</th>
               <th>Стоимость</th>
               <th>Заказ</th>
             </tr>
           </thead>
+
           <tbody>
             <tr>
-              <td
-                >Такси по курортному поселку Нарочь (санатории, магазины,
-                автовокзал)</td
-              >
-              <td>Комфорт</td>
-              <td>От 10 BYN</td>
+              <td>
+                Такси по курортному посёлку Нарочь
+              </td>
+              <td>от 10 BYN</td>
               <td>
                 <a
-                  href={`tel:+${phoneDigits}`}
+                  href={`tel:+${phonePrimary}`}
                   class="route-call-btn"
-                  title="Заказать такси по поселку Нарочь"
-                  aria-label="Позвонить и заказать такси по Нарочи">📞</a
+                  title="Заказать такси по Нарочи"
+                  aria-label="Позвонить и заказать такси по Нарочи"
                 >
+                  📞
+                </a>
               </td>
             </tr>
+
             <tr>
-              <td>Такси Нарочь — Мядель</td>
-              <td>Комфорт</td>
-              <td>От 25 BYN</td>
+              <td>Нарочь — Мядель</td>
+              <td>от 25 BYN</td>
               <td>
                 <a
-                  href={`tel:+${phoneDigits}`}
+                  href={`tel:+${phonePrimary}`}
                   class="route-call-btn"
                   title="Заказать такси Нарочь — Мядель"
-                  aria-label="Позвонить и заказать такси Нарочь Мядель">📞</a
+                  aria-label="Позвонить и заказать такси Нарочь Мядель"
                 >
+                  📞
+                </a>
               </td>
             </tr>
+
             <tr>
-              <td>Такси Минск — Нарочь (ЖД Вокзал Минск-Пассажирский)</td>
-              <td>Комфорт</td>
-              <td>От 220 BYN</td>
+              <td>Минск — Нарочь</td>
+              <td>от 220 BYN</td>
               <td>
                 <a
-                  href={`tel:+${phoneDigits}`}
+                  href={`tel:+${phonePrimary}`}
                   class="route-call-btn"
                   title="Заказать такси Минск — Нарочь"
-                  aria-label="Позвонить и заказать такси Минск Нарочь">📞</a
+                  aria-label="Позвонить и заказать такси Минск Нарочь"
                 >
+                  📞
+                </a>
               </td>
             </tr>
+
             <tr>
-              <td>Такси Нарочь — Национальный аэропорт Минск</td>
-              <td>Комфорт</td>
-              <td>От 220 BYN</td>
+              <td>Нарочь — Национальный аэропорт Минск</td>
+              <td>от 220 BYN</td>
               <td>
                 <a
-                  href={`tel:+${phoneDigits}`}
+                  href={`tel:+${phonePrimary}`}
                   class="route-call-btn"
-                  title="Заказать такси Нарочь — Аэропорт Минск"
-                  aria-label="Позвонить и заказать такси в аэропорт">📞</a
+                  title="Заказать такси Нарочь — аэропорт Минск"
+                  aria-label="Позвонить и заказать такси Нарочь аэропорт Минск"
                 >
+                  📞
+                </a>
               </td>
             </tr>
+
             <tr>
-              <td>Такси Нарочь — Поставы</td>
-              <td>Комфорт</td>
-              <td>От 50 BYN</td>
+              <td>Нарочь — Поставы</td>
+              <td>от 50 BYN</td>
               <td>
                 <a
-                  href={`tel:+${phoneDigits}`}
+                  href={`tel:+${phonePrimary}`}
                   class="route-call-btn"
                   title="Заказать такси Нарочь — Поставы"
-                  aria-label="Позвонить и заказать такси Нарочь Поставы">📞</a
+                  aria-label="Позвонить и заказать такси Нарочь Поставы"
                 >
+                  📞
+                </a>
               </td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <div class="seo-text-block">
-        <p class="price-note">
-          * Цены ориентировочные. Точную стоимость уточняйте по телефону.
-        </p>
-        <p class="seo-paragraph">
-          Осуществляем регулярный пассажирский трансфер из столицы в курортную
-          зону. Вы можете заказать комфортное <strong
-            >такси Минск — санаторий Нарочь</strong
-          >, а также прямые поездки в отдаленные здравницы, включая популярный <strong
-            >санаторий Сосны на Нарочи</strong
-          >. Водитель встретит вас вовремя, поможет с багажом и доставит до
-          ресепшена.
-        </p>
+      <p class="price-note">
+        * Цены ориентировочные. Точную стоимость уточняйте при заказе.
+        Дополнительные заезды, остановки или ожидание могут влиять
+        на итоговую стоимость.
+      </p>
+    </div>
+  </section>
+
+  <!-- Как заказать -->
+  <section class="how-to-order" aria-labelledby="order-title">
+    <div class="container">
+      <h2 id="order-title" class="section-title">
+        Как заказать такси в Нарочи
+      </h2>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-number">1</span>
+          <h3>Позвоните или напишите</h3>
+          <p>
+            Свяжитесь с нами по телефону или через удобный мессенджер.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">2</span>
+          <h3>Сообщите маршрут</h3>
+          <p>
+            Назовите адрес подачи, пункт назначения, дату и время поездки.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">3</span>
+          <h3>Получите стоимость</h3>
+          <p>
+            Перед поездкой согласуем маршрут и стоимость трансфера.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">4</span>
+          <h3>Едем по маршруту</h3>
+          <p>
+            Автомобиль подаётся в согласованное место и время.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- Аэропорт -->
+  <section class="airport" aria-labelledby="airport-title">
+    <div class="container">
+      <div class="airport-box">
+        <div>
+          <p class="eyebrow">Трансфер в аэропорт</p>
+
+          <h2 id="airport-title">
+            Такси Нарочь ↔ Национальный аэропорт Минск
+          </h2>
+
+          <p>
+            Нужен трансфер из Нарочи в аэропорт или из аэропорта
+            в Нарочь? Поездку можно заказать заранее. При встрече
+            в аэропорту отслеживаем время прилёта и ориентируемся
+            на фактическое время прибытия рейса.
+          </p>
+
+          <ul>
+            <li>Заказ заранее</li>
+            <li>Встреча в Национальном аэропорту Минск</li>
+            <li>Помощь с багажом</li>
+            <li>Оплата наличными или картой</li>
+          </ul>
+        </div>
+
+        <div class="airport-actions">
+          <a
+            href={`tel:+${phonePrimary}`}
+            class="btn btn-call airport-btn"
+          >
+            📞 Заказать трансфер
+          </a>
+
+          <a
+            href="/taxi-naroch-minsk"
+            class="secondary-link"
+          >
+            Подробнее о трансферах →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Официальный перевозчик -->
+  <section class="trust" aria-labelledby="trust-title">
+    <div class="container">
+      <div class="trust-content">
+        <div class="trust-icon">✓</div>
+
+        <div>
+          <h2 id="trust-title">Официальный перевозчик</h2>
+
+          <p>
+            Работаем официально. По окончании поездки предоставляется
+            кассовый чек.
+          </p>
+
+          <p class="trust-details">
+            ИП Курашас А. · УНП 693213054 · зарегистрировано Мядельским РИК.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
   <Faq />
+
+  <!-- Финальный CTA -->
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="container">
+      <div class="final-cta-inner">
+        <p class="eyebrow">Такси Нарочь</p>
+
+        <h2 id="final-title">
+          Нужно заказать такси?
+        </h2>
+
+        <p>
+          Позвоните или напишите нам. Для поездок в Минск,
+          аэропорт и другие города рекомендуем оформить заказ заранее.
+        </p>
+
+        <div class="final-actions">
+          <a
+            href={`tel:+${phonePrimary}`}
+            class="btn btn-call"
+          >
+            📞 +375 (33) 351-59-26
+          </a>
+
+          <a
+            href={`tel:+${phoneSecondary}`}
+            class="btn btn-secondary"
+          >
+            +375 (44) 749-06-90
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 </Layout>
 
 <style>
-  .features {
-    padding: 60px 0;
-    background: var(--bg-light);
+  /* =========================
+     QUICK ORDER
+     ========================= */
+
+  .quick-order {
+    padding: 30px 0;
+    background: #fff7f2;
+    border-bottom: 1px solid #ffe2d2;
   }
-  .card-title {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 10px;
+
+  .quick-order-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+  }
+
+  .quick-order-text {
+    max-width: 560px;
+  }
+
+  .eyebrow {
+    margin: 0 0 7px;
+    color: var(--brand-orange);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .quick-order h2 {
+    margin: 0 0 8px;
+    font-size: 25px;
     color: #0f172a;
   }
 
-  .prices {
-    padding: 60px 0;
-    background: #ffffff;
+  .quick-order p:not(.eyebrow) {
+    margin: 0;
+    color: #475569;
+    line-height: 1.6;
   }
+
+  .quick-order-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .quick-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .quick-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.92;
+  }
+
+  .quick-btn-primary {
+    background: var(--brand-orange);
+    color: #fff;
+  }
+
+  .quick-btn-whatsapp {
+    background: #25d366;
+    color: #fff;
+  }
+
+  .quick-btn-telegram {
+    background: #229ed9;
+    color: #fff;
+  }
+
+  .quick-btn-viber {
+    background: #7360f2;
+    color: #fff;
+  }
+
+  /* =========================
+     SERVICES
+     ========================= */
+
+  .services {
+    padding: 65px 0;
+    background: #fff;
+  }
+
+  .section-intro {
+    max-width: 760px;
+    margin: -18px auto 35px;
+    text-align: center;
+    color: #475569;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .service-card {
+    display: block;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    text-decoration: none;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--brand-orange);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  }
+
+  .service-icon {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 30px;
+  }
+
+  .service-card h3 {
+    margin: 0 0 10px;
+    color: #0f172a;
+    font-size: 20px;
+  }
+
+  .service-card p {
+    margin: 0 0 16px;
+    color: #475569;
+    line-height: 1.65;
+    font-size: 15px;
+  }
+
+  .service-link {
+    color: var(--brand-orange);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  /* =========================
+     FEATURES
+     ========================= */
+
+  .features {
+    padding: 65px 0;
+    background: var(--bg-light);
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .feature-card {
+    padding: 25px;
+    background: #fff;
+    border-radius: 15px;
+    border-bottom: 4px solid var(--brand-orange);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  }
+
+  .feature-icon {
+    margin-bottom: 12px;
+    font-size: 28px;
+  }
+
+  .feature-card h3 {
+    margin: 0 0 10px;
+    color: #0f172a;
+    font-size: 18px;
+  }
+
+  .feature-card p {
+    margin: 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* =========================
+     PRICES
+     ========================= */
+
+  .prices {
+    padding: 65px 0;
+    background: #fff;
+  }
+
   .table-responsive {
     overflow-x: auto;
     background: var(--bg-light);
@@ -192,72 +660,373 @@ const phoneDigits = "375333515926";
     width: 100%;
     border-collapse: collapse;
     text-align: left;
-    min-width: 600px;
+    min-width: 620px;
   }
+
   .price-table th,
   .price-table td {
     padding: 16px 20px;
     border-bottom: 1px solid #e2e8f0;
     vertical-align: middle;
   }
+
   .price-table th {
     background: var(--bg-brand-dark);
     color: var(--text-light);
     font-weight: 700;
   }
+
   .price-table tbody tr:hover {
     background: #f8fafc;
   }
 
-  /* Стилизация колонки цен */
-  .price-table td:nth-child(3) {
+  .price-table td:nth-child(2) {
     font-weight: 700;
     color: #0f172a;
     white-space: nowrap;
   }
 
-  /* Выравнивание кнопки по центру ячейки */
   .price-table td:last-child {
     text-align: center;
     width: 60px;
   }
 
-  /* Интегрированная круглая кнопка вызова из вашего компонента */
   .route-call-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     background: var(--brand-orange);
-    color: white;
+    color: #fff;
     text-decoration: none;
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     font-size: 14px;
     transition:
       transform 0.2s,
       background-color 0.2s;
   }
+
   .route-call-btn:hover {
-    transform: scale(1.1);
+    transform: scale(1.08);
     background: var(--brand-orange-hover, #e06b2b);
   }
 
-  .seo-text-block {
+  .price-note {
     max-width: 800px;
+    margin: 15px auto 0;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+  }
+
+  /* =========================
+     HOW TO ORDER
+     ========================= */
+
+  .how-to-order {
+    padding: 65px 0;
+    background: var(--bg-light);
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .step-card {
+    position: relative;
+    padding: 25px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  }
+
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    background: var(--brand-orange);
+    color: #fff;
+    font-weight: 800;
+  }
+
+  .step-card h3 {
+    margin: 0 0 10px;
+    color: #0f172a;
+    font-size: 17px;
+  }
+
+  .step-card p {
+    margin: 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* =========================
+     AIRPORT
+     ========================= */
+
+  .airport {
+    padding: 65px 0;
+    background: #fff;
+  }
+
+  .airport-box {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 40px;
+    padding: 38px;
+    border-radius: 18px;
+    background: var(--bg-brand-dark);
+    color: #fff;
+  }
+
+  .airport-box h2 {
+    margin: 0 0 15px;
+    font-size: 29px;
+    line-height: 1.25;
+  }
+
+  .airport-box p:not(.eyebrow) {
+    max-width: 760px;
+    margin: 0 0 18px;
+    color: #cbd5e1;
+    line-height: 1.7;
+  }
+
+  .airport-box ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #e2e8f0;
+    line-height: 1.9;
+  }
+
+  .airport-actions {
+    min-width: 230px;
+    text-align: center;
+  }
+
+  .airport-btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .secondary-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .secondary-link:hover {
+    color: var(--brand-orange);
+  }
+
+  /* =========================
+     TRUST
+     ========================= */
+
+  .trust {
+    padding: 40px 0;
+    background: #fff7f2;
+  }
+
+  .trust-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .trust-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #16a34a;
+    color: #fff;
+    font-size: 25px;
+    font-weight: 800;
+  }
+
+  .trust h2 {
+    margin: 0 0 7px;
+    color: #0f172a;
+    font-size: 21px;
+  }
+
+  .trust p {
+    margin: 0;
+    color: #475569;
+    line-height: 1.6;
+  }
+
+  .trust-details {
+    margin-top: 7px !important;
+    font-size: 13px;
+    color: #64748b !important;
+  }
+
+  /* =========================
+     FINAL CTA
+     ========================= */
+
+  .final-cta {
+    padding: 70px 0;
+    background: var(--bg-light);
+  }
+
+  .final-cta-inner {
+    max-width: 760px;
     margin: 0 auto;
     text-align: center;
   }
-  .price-note {
-    margin-top: 15px;
-    font-size: 14px;
-    color: #64748b;
+
+  .final-cta h2 {
+    margin: 0 0 14px;
+    color: #0f172a;
+    font-size: 32px;
   }
-  .seo-paragraph {
-    margin-top: 25px;
-    font-size: 15px;
-    line-height: 1.6;
-    color: #334155;
-    text-align: left;
+
+  .final-cta p:not(.eyebrow) {
+    margin: 0 auto 25px;
+    color: #475569;
+    line-height: 1.7;
+  }
+
+  .final-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn-secondary {
+    background: var(--bg-brand-dark);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(27, 30, 54, 0.18);
+  }
+
+  .btn-secondary:hover {
+    background: #252945;
+  }
+
+  /* =========================
+     MOBILE
+     ========================= */
+
+  @media (max-width: 1000px) {
+    .feature-grid,
+    .steps-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 800px) {
+    .quick-order-inner,
+    .airport-box {
+      grid-template-columns: 1fr;
+      flex-direction: column;
+    }
+
+    .quick-order-actions {
+      justify-content: flex-start;
+    }
+
+    .airport-actions {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .service-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .quick-order {
+      padding: 25px 0;
+    }
+
+    .quick-order h2 {
+      font-size: 22px;
+    }
+
+    .quick-order-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .quick-btn {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .services,
+    .features,
+    .prices,
+    .how-to-order,
+    .airport,
+    .final-cta {
+      padding: 50px 0;
+    }
+
+    .feature-grid,
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .service-card,
+    .feature-card,
+    .step-card {
+      padding: 22px;
+    }
+
+    .airport-box {
+      padding: 25px;
+    }
+
+    .airport-box h2 {
+      font-size: 25px;
+    }
+
+    .trust-content {
+      align-items: flex-start;
+    }
+
+    .trust h2 {
+      font-size: 19px;
+    }
+
+    .final-cta h2 {
+      font-size: 27px;
+    }
+
+    .final-actions {
+      flex-direction: column;
+    }
+
+    .final-actions .btn {
+      width: 100%;
+      box-sizing: border-box;
+    }
   }
 </style>
