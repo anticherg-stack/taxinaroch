@@ -1,0 +1,88 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import RouteCard from '../components/RouteCard.astro';
+import Faq from '../components/Faq.astro';
+import { sanRoutes, excursionRoutes } from '../data/sanRoutes';
+---
+
+<Layout 
+	title="Такси Минск — санаторий Нарочь, Сосны | Номер телефона для заказа"
+	description="Официальное такси из Минска (ЖД вокзал Минск-Пассажирский) в санаторий Сосны и другие здравницы к.п. Нарочь. Круглосуточный телефон для заказа поездок и трансфера по фиксированной цене, чеки."
+>
+
+	<Hero 
+		badge="Санатории и туристические маршруты"
+		title="Такси Нарочь — <span>Трансфер в санатории</span>"
+		description="Бережная доставка отдыхающих прямо к жилым корпусам здравниц, а также комфортные междугородние поездки к популярным туристическим местам Беларуси."
+	/>
+
+	<section class="sanatii-section">
+		<div class="container">
+			<h2 class="section-title">Трансфер между санаториями и к.п. Нарочь</h2>
+			<p class="section-subtitle">Цены фиксированные и актуальны для поездок в обоих направлениях (туда или обратно).</p>
+			
+			<div class="sanatorii-grid">
+				{sanRoutes.map((route) => (
+					<RouteCard name={route.name} price={route.price} />
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="excursions-section">
+		<div class="container">
+			<h2 class="section-title">Поездки к достопримечательностям</h2>
+			<p class="section-subtitle">С комфортом отвезем вас на прогулку к любому туристическому объекту и доставим обратно к вашему санаторию.</p>
+			
+			<div class="sanatorii-grid">
+				{excursionRoutes.map((route) => (
+					<RouteCard name={route.name} price={route.price} />
+				))}
+			</div>
+
+			<div class="sanatorii-alert">
+				<p><strong>Важная информация для отдыхающих:</strong> Мы предоставляем исключительно транспортные услуги (комфортная доставка к объекту и обратно). Услуги гида-экскурсовода в стоимость не входят. Время ожидания водителя на месте оговаривается и оплачивается отдельно.</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Блок сервиса для отдыхающих (переключаем на серый фон для ритма зебры) -->
+	<section class="details-san">
+		<div class="container">
+			<h2 class="section-title">Забота о вашем отдыхе</h2>
+			<div class="site-grid">
+				<div class="site-card" style="border-bottom-color: var(--brand-orange);">
+					<h4>До дверей корпуса</h4>
+					<p>Водитель доставит вас максимально близко к приемному отделению, регистратуре или нужному жилому корпусу вашего санатория.</p>
+				</div>
+				<div class="site-card" style="border-bottom-color: var(--brand-orange);">
+					<h4>Идеальная свежесть и чистота</h4>
+					<p>Салон автомобиля всегда тщательно прибран, ухожен и проветрен перед каждой новой поездкой. В машине поддерживается комфортный климат.</p>
+				</div>
+				<div class="site-card" style="border-bottom-color: var(--brand-orange);">
+					<h4>Ожидание и обратный путь</h4>
+					<p>Водитель доставит вас к началу туристических троп или ко входу в комплекс, подождет на парковке завершения вашей самостоятельной прогулки и вовремя привезет назад.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<Faq />
+</Layout>
+
+<style>
+	.sanatii-section { padding: 60px 0; background: var(--bg-light); padding-bottom: 20px; }
+	.excursions-section { padding: 60px 0; background: #ffffff; }
+	
+	.section-subtitle { text-align: center; color: #64748B; margin-top: -30px; margin-bottom: 40px; font-size: 15px; max-width: 700px; margin-left: auto; margin-right: auto; }
+	
+	.sanatorii-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; max-width: 1000px; margin: 0 auto; }
+	.sanatorii-alert { text-align: center; max-width: 700px; margin: 40px auto 0 auto; background: #FFF8E1; border: 1px solid #FFE082; padding: 18px; border-radius: 16px; color: #B78103; font-size: 14px; line-height: 1.5; }
+	
+	.details-san { padding: 60px 0; background: var(--bg-light); }
+
+	@media (max-width: 480px) {
+		.sanatorii-grid { grid-template-columns: 1fr; }
+	}
+</style>

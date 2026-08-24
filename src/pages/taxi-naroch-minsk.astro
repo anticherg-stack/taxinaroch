@@ -1,0 +1,819 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Faq from '../components/Faq.astro';
+import RouteCard from '../components/RouteCard.astro';
+import { intercityRoutes } from '../data/intercityRoutes';
+
+const phoneDigits = "375333515926";
+---
+
+<Layout
+	title="Такси Нарочь — Минск | Трансфер в аэропорт и на ЖД вокзал"
+	description="Такси из Нарочи в Минск и обратно. Трансфер в Национальный аэропорт и на ж/д вокзал Минска. Фиксированная стоимость поездки от 220 BYN. Заказ по телефону или в мессенджере."
+>
+
+	<Hero
+		badge="Такси Нарочь — Минск"
+		title="Такси Нарочь — <span>Минск</span>"
+		description="Прямой трансфер из курортного посёлка Нарочь в Минск и обратно. Поездки в Национальный аэропорт, на ж/д вокзал и по любому адресу в Минске."
+	/>
+
+	<!-- Основное коммерческое предложение -->
+	<section class="main-route">
+		<div class="container">
+
+			<h2 class="section-title">Такси Нарочь — Минск</h2>
+
+			<div class="route-main-card">
+
+				<div class="route-info">
+					<div class="route-label">Прямой трансфер</div>
+
+					<h3>Нарочь ↔ Минск</h3>
+
+					<p>
+						Выполняем поездки из к.п. Нарочь в Минск и обратно.
+						Заберём вас по нужному адресу и доставим в любую точку города,
+						на ж/д вокзал Минск-Пассажирский или в Национальный аэропорт Минск.
+					</p>
+
+					<ul class="route-benefits">
+						<li>✓ Поездка без пересадок</li>
+						<li>✓ Фиксированная стоимость</li>
+						<li>✓ Помощь с багажом</li>
+						<li>✓ Заказ по телефону или в мессенджере</li>
+					</ul>
+				</div>
+
+				<div class="route-price-box">
+					<span class="price-label">Стоимость поездки</span>
+					<strong class="route-price">от 220 BYN</strong>
+					<span class="price-description">
+						Нарочь → Минск<br />
+						Минск → Нарочь
+					</span>
+
+					<a
+						href={`tel:+${phoneDigits}`}
+						class="btn btn-call route-button"
+						aria-label="Позвонить и заказать такси Нарочь Минск"
+					>
+						📞 Заказать такси
+					</a>
+				</div>
+
+			</div>
+
+			<p class="route-note">
+				Точная стоимость зависит от адреса подачи и назначения.
+				Перед поездкой согласуем цену и время подачи автомобиля.
+			</p>
+
+		</div>
+	</section>
+
+
+	<!-- Аэропорт и вокзал -->
+	<section class="transfer-destinations">
+		<div class="container">
+
+			<h2 class="section-title">Трансфер в аэропорт и на ж/д вокзал</h2>
+
+			<div class="site-grid">
+
+				<article class="site-card destination-card">
+					<div class="destination-icon">✈️</div>
+
+					<h3>Национальный аэропорт Минск</h3>
+
+					<p>
+						Такси из Нарочи в Национальный аэропорт Минск и обратно.
+						Можно заказать поездку заранее к нужному времени.
+					</p>
+
+					<div class="destination-price">
+						от 220 BYN
+					</div>
+
+					<a
+						href={`tel:+${phoneDigits}`}
+						class="destination-link"
+						aria-label="Заказать такси из Нарочи в аэропорт Минск"
+					>
+						Заказать трансфер →
+					</a>
+				</article>
+
+
+				<article class="site-card destination-card">
+					<div class="destination-icon">🚆</div>
+
+					<h3>ЖД вокзал Минск-Пассажирский</h3>
+
+					<p>
+						Прямой трансфер между Нарочью и железнодорожным вокзалом
+						Минск-Пассажирский. Встреча пассажиров по предварительной договорённости.
+					</p>
+
+					<div class="destination-price">
+						от 220 BYN
+					</div>
+
+					<a
+						href={`tel:+${phoneDigits}`}
+						class="destination-link"
+						aria-label="Заказать такси из Нарочи на железнодорожный вокзал Минска"
+					>
+						Заказать трансфер →
+					</a>
+				</article>
+
+
+				<article class="site-card destination-card">
+					<div class="destination-icon">📍</div>
+
+					<h3>Любой адрес в Минске</h3>
+
+					<p>
+						Не обязательно ехать до вокзала. Заберём вас в Нарочи
+						и доставим по указанному адресу в Минске.
+					</p>
+
+					<div class="destination-price">
+						Цена по согласованию
+					</div>
+
+					<a
+						href={`tel:+${phoneDigits}`}
+						class="destination-link"
+						aria-label="Заказать такси Нарочь Минск"
+					>
+						Уточнить стоимость →
+					</a>
+				</article>
+
+			</div>
+
+		</div>
+	</section>
+
+
+	<!-- Информация о поездке -->
+	<section class="trip-details">
+		<div class="container">
+
+			<h2 class="section-title">Как проходит поездка</h2>
+
+			<div class="steps">
+
+				<div class="step">
+					<div class="step-number">1</div>
+
+					<div>
+						<h3>Оставляете заявку</h3>
+						<p>
+							Позвоните нам или напишите в удобный мессенджер.
+							Сообщите адрес подачи, место назначения и желаемое время поездки.
+						</p>
+					</div>
+				</div>
+
+
+				<div class="step">
+					<div class="step-number">2</div>
+
+					<div>
+						<h3>Согласовываем стоимость</h3>
+						<p>
+							До поездки вы узнаете стоимость трансфера и время подачи автомобиля.
+							Для маршрута Нарочь — Минск стоимость начинается от 220 BYN.
+						</p>
+					</div>
+				</div>
+
+
+				<div class="step">
+					<div class="step-number">3</div>
+
+					<div>
+						<h3>Едем без пересадок</h3>
+						<p>
+							Водитель забирает вас по указанному адресу и доставляет
+							непосредственно к месту назначения.
+						</p>
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+	</section>
+
+
+	<!-- Сервис -->
+	<section class="details">
+		<div class="container">
+
+			<h2 class="section-title">Сервис во время поездки</h2>
+
+			<div class="site-grid">
+
+				<div class="site-card" style="border-bottom-color: var(--brand-orange);">
+					<h3>Встреча и багаж</h3>
+					<p>
+						Поможем загрузить и достать чемоданы, сумки и другие вещи.
+						При встрече в аэропорту или на вокзале заранее согласуем место встречи.
+					</p>
+				</div>
+
+				<div class="site-card" style="border-bottom-color: var(--brand-orange);">
+					<h3>Комфортная поездка</h3>
+					<p>
+						Аккуратный салон, исправный кондиционер и спокойный стиль вождения
+						для комфортной поездки на дальнее расстояние.
+					</p>
+				</div>
+
+				<div class="site-card" style="border-bottom-color: var(--brand-orange);">
+					<h3>Документы для поездки</h3>
+					<p>
+						Предоставляем документы, необходимые для подтверждения поездки
+						и отчётности, если это требуется пассажиру.
+					</p>
+				</div>
+
+			</div>
+
+		</div>
+	</section>
+
+
+	<!-- Другие направления -->
+	<section class="other-routes">
+		<div class="container">
+
+			<h2 class="section-title">
+				Такси из Нарочи в другие города Беларуси
+			</h2>
+
+			<p class="section-intro">
+				Кроме Минска, можно заказать прямой междугородний трансфер
+				из Нарочи в другие города Беларуси. Выберите направление
+				или воспользуйтесь поиском.
+			</p>
+
+			<div class="search-container">
+				<label for="citySearch" class="search-label">
+					Найти город
+				</label>
+
+				<input
+					type="text"
+					id="citySearch"
+					placeholder="Например: Мядель, Молодечно, Поставы..."
+					aria-label="Поиск города для заказа такси из Нарочи"
+					autocomplete="off"
+				/>
+			</div>
+
+			<div
+				id="noCityResults"
+				class="no-results"
+				style="display: none;"
+			>
+				<p>
+					Город не найден в списке.
+				</p>
+
+				<p>
+					Позвоните нам — рассчитаем стоимость поездки по нужному адресу.
+				</p>
+
+				<a
+					href={`tel:+${phoneDigits}`}
+					class="btn btn-call small-call"
+				>
+					📞 Узнать стоимость
+				</a>
+			</div>
+
+			<div class="intercity-grid">
+				{intercityRoutes.map((route) => (
+					<RouteCard
+						name={route.name}
+						price={route.price}
+					/>
+				))}
+			</div>
+
+			<div class="intercity-alert">
+				<p>
+					<strong>Важно:</strong>
+					указана ориентировочная стоимость прямой поездки
+					до места назначения. Остановки в пути, заезды по дополнительным
+					адресам и длительное ожидание согласовываются отдельно.
+				</p>
+			</div>
+
+		</div>
+	</section>
+
+
+	<!-- CTA -->
+	<section class="final-cta">
+		<div class="container">
+
+			<div class="final-cta-content">
+
+				<h2>Нужно такси из Нарочи в Минск?</h2>
+
+				<p>
+					Позвоните или напишите нам — согласуем маршрут,
+					стоимость и время подачи автомобиля.
+				</p>
+
+				<a
+					href={`tel:+${phoneDigits}`}
+					class="btn btn-call final-button"
+				>
+					📞 +375 (33) 351-59-26
+				</a>
+
+			</div>
+
+		</div>
+	</section>
+
+
+	<Faq />
+
+</Layout>
+
+
+<script>
+	const searchInput = document.getElementById(
+		'citySearch'
+	) as HTMLInputElement | null;
+
+	const cityItems = document.querySelectorAll('.route-item');
+
+	const noResultsMessage = document.getElementById('noCityResults');
+
+	if (searchInput) {
+		searchInput.addEventListener('input', (event) => {
+			const target = event.target as HTMLInputElement;
+
+			const searchValue = target.value
+				.toLowerCase()
+				.trim();
+
+			let hasVisibleItems = false;
+
+			cityItems.forEach((item) => {
+				const htmlItem = item as HTMLElement;
+
+				const cityName =
+					htmlItem.getAttribute('data-name')?.toLowerCase() || '';
+
+				if (
+					searchValue === '' ||
+					cityName.includes(searchValue)
+				) {
+					htmlItem.style.display = 'flex';
+					hasVisibleItems = true;
+				} else {
+					htmlItem.style.display = 'none';
+				}
+			});
+
+			if (noResultsMessage) {
+				noResultsMessage.style.display =
+					hasVisibleItems ? 'none' : 'block';
+			}
+		});
+	}
+</script>
+
+
+<style>
+	/* =========================================================
+	   ОСНОВНОЙ МАРШРУТ
+	   ========================================================= */
+
+	.main-route {
+		padding: 65px 0;
+		background: #ffffff;
+	}
+
+	.route-main-card {
+		max-width: 1000px;
+		margin: 0 auto;
+		display: grid;
+		grid-template-columns: 1fr 320px;
+		background: #ffffff;
+		border-radius: 20px;
+		overflow: hidden;
+		box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+		border: 1px solid #E2E8F0;
+	}
+
+	.route-info {
+		padding: 40px;
+	}
+
+	.route-label {
+		display: inline-block;
+		margin-bottom: 12px;
+		padding: 5px 12px;
+		border-radius: 20px;
+		background: #FFF1E8;
+		color: var(--brand-orange-hover);
+		font-size: 13px;
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: 0.4px;
+	}
+
+	.route-info h3 {
+		font-size: 30px;
+		line-height: 1.2;
+		color: #0F172A;
+		margin-bottom: 18px;
+	}
+
+	.route-info > p {
+		color: #475569;
+		font-size: 16px;
+		line-height: 1.7;
+		max-width: 700px;
+	}
+
+	.route-benefits {
+		list-style: none;
+		margin-top: 25px;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px 20px;
+	}
+
+	.route-benefits li {
+		color: #334155;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.route-price-box {
+		padding: 40px 30px;
+		background: var(--bg-brand-dark);
+		color: #ffffff;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+	}
+
+	.price-label {
+		font-size: 14px;
+		color: #CBD5E1;
+		margin-bottom: 8px;
+	}
+
+	.route-price {
+		display: block;
+		font-size: 36px;
+		line-height: 1;
+		color: var(--brand-orange);
+		margin-bottom: 15px;
+	}
+
+	.price-description {
+		color: #CBD5E1;
+		font-size: 14px;
+		line-height: 1.7;
+		margin-bottom: 25px;
+	}
+
+	.route-button {
+		width: 100%;
+		text-align: center;
+		font-size: 15px;
+		padding: 14px 20px;
+	}
+
+	.route-note {
+		max-width: 800px;
+		margin: 18px auto 0;
+		text-align: center;
+		color: #64748B;
+		font-size: 13px;
+		line-height: 1.6;
+	}
+
+
+	/* =========================================================
+	   АЭРОПОРТ / ВОКЗАЛ / МИНСК
+	   ========================================================= */
+
+	.transfer-destinations {
+		padding: 65px 0;
+		background: var(--bg-light);
+	}
+
+	.destination-card {
+		position: relative;
+		border-bottom-color: var(--brand-orange);
+	}
+
+	.destination-icon {
+		font-size: 30px;
+		margin-bottom: 15px;
+	}
+
+	.destination-card h3 {
+		font-size: 20px;
+		line-height: 1.35;
+		margin-bottom: 12px;
+		color: #0F172A;
+	}
+
+	.destination-card p {
+		min-height: 95px;
+	}
+
+	.destination-price {
+		margin-top: 20px;
+		font-size: 18px;
+		font-weight: 800;
+		color: #0F172A;
+	}
+
+	.destination-link {
+		display: inline-block;
+		margin-top: 15px;
+		color: var(--brand-orange-hover);
+		font-size: 14px;
+		font-weight: 800;
+		text-decoration: none;
+	}
+
+	.destination-link:hover {
+		color: var(--brand-orange);
+	}
+
+
+	/* =========================================================
+	   ЭТАПЫ ПОЕЗДКИ
+	   ========================================================= */
+
+	.trip-details {
+		padding: 65px 0;
+		background: #ffffff;
+	}
+
+	.steps {
+		max-width: 850px;
+		margin: 0 auto;
+		display: grid;
+		gap: 20px;
+	}
+
+	.step {
+		display: grid;
+		grid-template-columns: 50px 1fr;
+		gap: 20px;
+		align-items: start;
+		padding: 25px;
+		border-radius: 16px;
+		background: var(--bg-light);
+	}
+
+	.step-number {
+		width: 42px;
+		height: 42px;
+		border-radius: 50%;
+		background: var(--brand-orange);
+		color: #ffffff;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-weight: 800;
+	}
+
+	.step h3 {
+		font-size: 18px;
+		color: #0F172A;
+		margin-bottom: 6px;
+	}
+
+	.step p {
+		color: #475569;
+		font-size: 14px;
+		line-height: 1.6;
+	}
+
+
+	/* =========================================================
+	   ДРУГИЕ НАПРАВЛЕНИЯ
+	   ========================================================= */
+
+	.other-routes {
+		padding: 65px 0;
+		background: var(--bg-light);
+	}
+
+	.section-intro {
+		max-width: 750px;
+		margin: -15px auto 35px;
+		text-align: center;
+		color: #475569;
+		font-size: 15px;
+		line-height: 1.7;
+	}
+
+	.search-container {
+		max-width: 600px;
+		margin: 0 auto 35px;
+	}
+
+	.search-label {
+		display: block;
+		margin-bottom: 8px;
+		font-size: 14px;
+		font-weight: 700;
+		color: #334155;
+	}
+
+	#citySearch {
+		width: 100%;
+		padding: 15px 20px;
+		font-size: 16px;
+		font-family: inherit;
+		border: 2px solid #E2E8F0;
+		border-radius: 12px;
+		background: #ffffff;
+		color: var(--bg-brand-dark);
+		transition:
+			border-color 0.2s ease,
+			box-shadow 0.2s ease;
+	}
+
+	#citySearch::placeholder {
+		color: #94A3B8;
+	}
+
+	#citySearch:focus {
+		outline: none;
+		border-color: var(--brand-orange);
+		box-shadow: 0 4px 12px rgba(255, 132, 61, 0.1);
+	}
+
+	.intercity-grid {
+		display: grid;
+		grid-template-columns: repeat(
+			auto-fit,
+			minmax(340px, 1fr)
+		);
+		gap: 12px;
+		max-width: 1000px;
+		margin: 0 auto;
+	}
+
+	.no-results {
+		max-width: 600px;
+		margin: 20px auto 35px;
+		padding: 25px;
+		background: #ffffff;
+		color: #475569;
+		border-radius: 12px;
+		font-size: 15px;
+		line-height: 1.6;
+		text-align: center;
+		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+	}
+
+	.no-results p + p {
+		margin-top: 5px;
+	}
+
+	.small-call {
+		margin-top: 18px;
+		padding: 12px 20px;
+		font-size: 14px;
+	}
+
+	.intercity-alert {
+		text-align: center;
+		max-width: 800px;
+		margin: 40px auto 0;
+		background: #FFF8E1;
+		border: 1px solid #FFE082;
+		padding: 18px;
+		border-radius: 16px;
+		color: #8A6500;
+		font-size: 14px;
+		line-height: 1.6;
+	}
+
+
+	/* =========================================================
+	   ФИНАЛЬНЫЙ CTA
+	   ========================================================= */
+
+	.final-cta {
+		padding: 65px 0;
+		background: var(--bg-brand-dark);
+		color: #ffffff;
+	}
+
+	.final-cta-content {
+		max-width: 750px;
+		margin: 0 auto;
+		text-align: center;
+	}
+
+	.final-cta h2 {
+		font-size: 30px;
+		line-height: 1.25;
+		margin-bottom: 15px;
+	}
+
+	.final-cta p {
+		color: #CBD5E1;
+		font-size: 16px;
+		line-height: 1.6;
+		margin-bottom: 28px;
+	}
+
+	.final-button {
+		font-size: 16px;
+	}
+
+
+	/* =========================================================
+	   АДАПТИВ
+	   ========================================================= */
+
+	@media (max-width: 800px) {
+
+		.route-main-card {
+			grid-template-columns: 1fr;
+		}
+
+		.route-info {
+			padding: 30px 25px;
+		}
+
+		.route-price-box {
+			padding: 30px 25px;
+		}
+
+		.route-benefits {
+			grid-template-columns: 1fr;
+		}
+
+		.destination-card p {
+			min-height: auto;
+		}
+	}
+
+
+	@media (max-width: 600px) {
+
+		.main-route,
+		.transfer-destinations,
+		.trip-details,
+		.other-routes,
+		.final-cta {
+			padding: 50px 0;
+		}
+
+		.route-info h3 {
+			font-size: 25px;
+		}
+
+		.route-price {
+			font-size: 32px;
+		}
+
+		.step {
+			grid-template-columns: 42px 1fr;
+			gap: 14px;
+			padding: 20px;
+		}
+
+		.step-number {
+			width: 38px;
+			height: 38px;
+		}
+
+		.intercity-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.final-cta h2 {
+			font-size: 25px;
+		}
+	}
+</style>

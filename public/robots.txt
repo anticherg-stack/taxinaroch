@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+User-agent: DotBot
+Disallow: /
+User-agent: AhrefsBot
+Disallow: /
+User-agent: PetalBot
+Disallow: /
+
+Sitemap: https://narochtaxi.by/sitemap.xml

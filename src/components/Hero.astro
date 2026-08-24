@@ -1,0 +1,126 @@
+---
+interface Props {
+	title: string;
+	description: string;
+	badge?: string;
+}
+
+const { title, description, badge } = Astro.props;
+
+// Номер телефона в международном формате для прямой ссылки вызова
+const phoneDigits = "375333515926"; 
+---
+
+<section class="hero-universal">
+	<!-- Самое крупное изображение теперь доступно напрямую в HTML без lazy-load -->
+	<img 
+		src="/sunset.webp" 
+		alt="Такси Нарочь Минск аэропорт трансфер" 
+		class="hero-bg-img"
+		width="1920"
+		height="1080"
+		fetchpriority="high"
+	/>
+	
+	
+	<!-- Слой затемнения, который раньше делал CSS-градиент -->
+	<div class="hero-overlay"></div>
+
+	<div class="container text-center hero-content">
+		{badge && <div class="badge">{badge}</div>}
+		<h1><Fragment set:html={title} /></h1>
+		<p>{description}</p>
+		
+		<!-- Главная и единственная кнопка звонка -->
+		<div class="main-cta">
+			<a href={`tel:+${phoneDigits}`} class="btn btn-call">📞 Заказать такси</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.text-center { text-align: center; }
+	
+	.hero-universal { 
+		position: relative;
+		color: var(--text-light); 
+		padding: 95px 0; 
+		border-bottom: 3px solid rgba(255, 132, 61, 0.25);
+		overflow: hidden; /* Чтобы фоновая картинка не вылезала за границы */
+	}
+
+	/* Фоновое изображение как монолитный HTML-элемент */
+	.hero-bg-img {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+		z-index: 1;
+	}
+
+	/* Слой красивого затемнения поверх картинки, чтобы текст читался идеально */
+	.hero-overlay {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(135deg, rgba(27, 30, 54, 0.70) 0%, rgba(15, 17, 34, 0.75) 100%);
+		z-index: 2;
+	}
+
+	/* Контент поднимаем выше фоновых слоев */
+	.hero-content {
+		position: relative;
+		z-index: 3;
+	}
+	
+	.hero-universal h1 { 
+		font-size: 40px; 
+		font-weight: 800; 
+		margin-bottom: 20px; 
+		letter-spacing: 0.5px; 
+		line-height: 1.2;
+		text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6); 
+	}
+	
+	.hero-universal h1 :global(span) { 
+		color: var(--brand-orange);
+		display: inline-block;
+	} 
+	
+	.hero-universal p { 
+		font-size: 18px; 
+		color: #E2E8F0; 
+		margin-bottom: 40px; 
+		max-width: 700px; 
+		margin-left: auto; 
+		margin-right: auto;
+		text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+	}
+	
+	.badge { 
+		display: inline-block; 
+		background: var(--brand-orange); 
+		color: #ffffff; 
+		padding: 5px 12px; 
+		border-radius: 20px; 
+		font-size: 13px; 
+		font-weight: 800; 
+		text-transform: uppercase; 
+		margin-bottom: 15px; 
+		letter-spacing: 0.5px; 
+		box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+	}
+	
+	.main-cta { margin-bottom: 10px; }
+
+	@media (max-width: 480px) {
+		.hero-universal { padding: 75px 0; }
+		.hero-universal h1 { font-size: 32px; }
+		.hero-universal p { font-size: 16px; }
+	}
+</style>

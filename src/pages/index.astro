@@ -1,0 +1,263 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Faq from "../components/Faq.astro";
+import SeoSchema from "../components/SeoSchema.astro";
+
+const phoneDigits = "375333515926";
+---
+
+<Layout
+  title="Такси в Нарочи — Минск, аэропорт, Мядель | Нарочь Такси"
+  description="Такси в Нарочи и Мядельском районе. Трансфер Нарочь — Минск от 220 BYN, поездки в аэропорт, санатории и другие города Беларуси. Заказ по телефону или в мессенджере."
+>
+
+  <Hero
+    title="Такси в Нарочи — поездки по району и трансферы в Минск"
+    description="Такси по к.п. Нарочь и Мядельскому району. Трансферы в Минск и Национальный аэропорт, поездки в санатории, Мядель, Поставы, Вилейку и другие города Беларуси."
+    badge="Такси в Нарочи"
+  />
+
+  <!-- Преимущества: чистая структура заголовков без лишних h3 -->
+  <section class="features" aria-label="Преимущества нашей службы такси">
+    <div class="container">
+      <h2 class="section-title">Почему выбирают нас</h2>
+      <div class="site-grid">
+        <div
+          class="site-card"
+          style="background: #ffffff; border-bottom-color: var(--brand-orange);"
+        >
+          <p class="card-title">Безупречная чистота</p>
+          <p>
+            Мы тщательно следим за состоянием автомобилей. Вас всегда ждет
+            аккуратный, идеально прибранный салон с исправно работающим
+            кондиционером.
+          </p>
+        </div>
+        <div
+          class="site-card"
+          style="background: #ffffff; border-bottom-color: var(--brand-orange);"
+        >
+          <p class="card-title">Забота и помощь</p>
+          <p>
+            Водитель обязательно поможет вам аккуратно загрузить и достать
+            тяжелые чемоданы, сумки или дорожные вещи.
+          </p>
+        </div>
+        <div
+          class="site-card"
+          style="background: #ffffff; border-bottom-color: var(--brand-orange);"
+        >
+          <p class="card-title">Безопасность в пути</p>
+          <p>
+            Профессиональный подход к дороге и исключительно спокойный,
+            аккуратный стиль вождения для вашего максимального уюта и
+            безопасности.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prices" id="tariffs">
+    <div class="container">
+      <h2 class="section-title">Маршруты и цены на трансфер</h2>
+      <div class="table-responsive">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th>Маршрут (туда или обратно)</th>
+              <th>Класс авто</th>
+              <th>Стоимость</th>
+              <th>Заказ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td
+                >Такси по курортному поселку Нарочь (санатории, магазины,
+                автовокзал)</td
+              >
+              <td>Комфорт</td>
+              <td>От 10 BYN</td>
+              <td>
+                <a
+                  href={`tel:+${phoneDigits}`}
+                  class="route-call-btn"
+                  title="Заказать такси по поселку Нарочь"
+                  aria-label="Позвонить и заказать такси по Нарочи">📞</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>Такси Нарочь — Мядель</td>
+              <td>Комфорт</td>
+              <td>От 25 BYN</td>
+              <td>
+                <a
+                  href={`tel:+${phoneDigits}`}
+                  class="route-call-btn"
+                  title="Заказать такси Нарочь — Мядель"
+                  aria-label="Позвонить и заказать такси Нарочь Мядель">📞</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>Такси Минск — Нарочь (ЖД Вокзал Минск-Пассажирский)</td>
+              <td>Комфорт</td>
+              <td>От 220 BYN</td>
+              <td>
+                <a
+                  href={`tel:+${phoneDigits}`}
+                  class="route-call-btn"
+                  title="Заказать такси Минск — Нарочь"
+                  aria-label="Позвонить и заказать такси Минск Нарочь">📞</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>Такси Нарочь — Национальный аэропорт Минск</td>
+              <td>Комфорт</td>
+              <td>От 220 BYN</td>
+              <td>
+                <a
+                  href={`tel:+${phoneDigits}`}
+                  class="route-call-btn"
+                  title="Заказать такси Нарочь — Аэропорт Минск"
+                  aria-label="Позвонить и заказать такси в аэропорт">📞</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>Такси Нарочь — Поставы</td>
+              <td>Комфорт</td>
+              <td>От 50 BYN</td>
+              <td>
+                <a
+                  href={`tel:+${phoneDigits}`}
+                  class="route-call-btn"
+                  title="Заказать такси Нарочь — Поставы"
+                  aria-label="Позвонить и заказать такси Нарочь Поставы">📞</a
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="seo-text-block">
+        <p class="price-note">
+          * Цены ориентировочные. Точную стоимость уточняйте по телефону.
+        </p>
+        <p class="seo-paragraph">
+          Осуществляем регулярный пассажирский трансфер из столицы в курортную
+          зону. Вы можете заказать комфортное <strong
+            >такси Минск — санаторий Нарочь</strong
+          >, а также прямые поездки в отдаленные здравницы, включая популярный <strong
+            >санаторий Сосны на Нарочи</strong
+          >. Водитель встретит вас вовремя, поможет с багажом и доставит до
+          ресепшена.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Faq />
+</Layout>
+
+<style>
+  .features {
+    padding: 60px 0;
+    background: var(--bg-light);
+  }
+  .card-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #0f172a;
+  }
+
+  .prices {
+    padding: 60px 0;
+    background: #ffffff;
+  }
+  .table-responsive {
+    overflow-x: auto;
+    background: var(--bg-light);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  }
+
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 600px;
+  }
+  .price-table th,
+  .price-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+  }
+  .price-table th {
+    background: var(--bg-brand-dark);
+    color: var(--text-light);
+    font-weight: 700;
+  }
+  .price-table tbody tr:hover {
+    background: #f8fafc;
+  }
+
+  /* Стилизация колонки цен */
+  .price-table td:nth-child(3) {
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+
+  /* Выравнивание кнопки по центру ячейки */
+  .price-table td:last-child {
+    text-align: center;
+    width: 60px;
+  }
+
+  /* Интегрированная круглая кнопка вызова из вашего компонента */
+  .route-call-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--brand-orange);
+    color: white;
+    text-decoration: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 14px;
+    transition:
+      transform 0.2s,
+      background-color 0.2s;
+  }
+  .route-call-btn:hover {
+    transform: scale(1.1);
+    background: var(--brand-orange-hover, #e06b2b);
+  }
+
+  .seo-text-block {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .price-note {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #64748b;
+  }
+  .seo-paragraph {
+    margin-top: 25px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #334155;
+    text-align: left;
+  }
+</style>

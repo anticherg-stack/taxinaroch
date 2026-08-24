@@ -1,0 +1,118 @@
+---
+// Компонент FAQ — Часто задаваемые вопросы
+---
+
+<section class="faq-section">
+	<div class="container">
+		<h2 class="section-title">Часто задаваемые вопросы</h2>
+		<div class="faq-container">
+			
+			<details class="faq-item" open>
+				<summary class="faq-question">Можно ли заказать трансфер заранее, например, за неделю?</summary>
+				<div class="faq-answer">
+					<p>Да, конечно. Мы рекомендуем бронировать междугородние поездки (в Минск, Аэропорт или на ЖД вокзал) заранее. Водитель зафиксирует вашу дату, время и гарантированно прибудет без опозданий.</p>
+				</div>
+			</details>
+
+			<details class="faq-item">
+				<summary class="faq-question">Что делать, если мой авиарейс или поезд задерживается?</summary>
+				<div class="faq-answer">
+					<p>Не переживайте. Мы самостоятельно отслеживаем табло прилетов Национального аэропорта Минск и расписание поездов. Водитель будет ждать вас именно к фактическому времени прибытия. Никаких доплат за ожидание при задержке рейса нет.</p>
+				</div>
+			</details>
+
+			<details class="faq-item">
+				<summary class="faq-question">Можно ли оплатить поездку российской картой «МИР»?</summary>
+				<div class="faq-answer">
+					<p>Да. В автомобиле установлен платежный терминал, который без проблем принимает к оплате банковские карты «МИР». Расчет на территории Республики Беларусь производится в национальной валюте (BYN), а ваш банк автоматически сконвертирует сумму списания из российских рублей по официальному курсу на день поездки.</p>
+				</div>
+			</details>
+
+			<details class="faq-item">
+				<summary class="faq-question">Выдаете ли вы официальные чеки для отчета в санатории?</summary>
+				<div class="faq-answer">
+					<p>Да. Мы работаем абсолютно официально. По окончании поездки водитель в обязательном порядке выдает официальный кассовый чек, который без проблем принимает бухгалтерия любого санатория или предприятия для полной компенсации ваших расходов на проезд.</p>
+				</div>
+			</details>
+
+			<details class="faq-item">
+				<summary class="faq-question">Есть ли доплата за тяжелый багаж или сумки?</summary>
+				<div class="faq-answer">
+					<p>Нет, у нас фиксированные и абсолютно прозрачные тарифы. Провоз ваших чемоданов, дорожных сумок или туристического инвентаря в чистом и вместительном багажнике осуществляется совершенно бесплатно. Водитель всегда поможет вам с погрузкой и выгрузкой вещей.</p>
+				</div>
+			</details>
+
+			<details class="faq-item">
+				<summary class="faq-question">Какая стоимость поездки и может ли она измениться в пути?</summary>
+				<div class="faq-answer">
+					<p>Стоимость поездки по популярным маршрутам фиксированная и озвучивается водителем во время заказа. Это цена за поездку напрямую до места назначения. Если вам понадобятся дополнительные заезды по адресам, промежуточные остановки или ожидание в пути, финальная стоимость может быть пересчитана по согласованию с водителем.</p>
+				</div>
+			</details>
+
+		</div>
+	</div>
+</section>
+
+<style>
+	.faq-section {
+		padding: 60px 0;
+		background: #ffffff;
+	}
+	.faq-container {
+		max-width: 800px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		gap: 15px;
+	}
+	.faq-item {
+		background: var(--bg-light);
+		border-radius: 12px;
+		padding: 0;
+		overflow: hidden;
+		border: 1px solid #E2E8F0;
+		transition: all 0.2s ease;
+	}
+	.faq-item[open] {
+		border-color: var(--brand-orange);
+		box-shadow: 0 4px 15px rgba(255, 132, 61, 0.08);
+	}
+	.faq-question {
+		padding: 18px 25px;
+		font-size: 16px;
+		font-weight: 700;
+		color: var(--bg-brand-dark);
+		cursor: pointer;
+		list-style: none; /* Убираем стандартную стрелочку браузера */
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		user-select: none;
+	}
+	/* Псевдо-стрелочка для кастомизации */
+	.faq-question::after {
+		content: '+';
+		font-size: 22px;
+		color: var(--brand-orange);
+		font-weight: 400;
+		transition: transform 0.2s ease;
+	}
+	.faq-item[open] .faq-question::after {
+		content: '−';
+	}
+	/* Убираем стандартную стрелочку в Safari */
+	.faq-question::-webkit-details-marker {
+		display: none;
+	}
+	.faq-answer {
+		padding: 0 25px 20px 25px;
+		font-size: 15px;
+		color: #475569;
+		line-height: 1.6;
+		border-top: 1px solid rgba(226, 232, 240, 0.6);
+		padding-top: 15px;
+	}
+	.faq-answer p {
+		margin: 0;
+	}
+</style>

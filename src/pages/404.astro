@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+---
+
+<Layout 
+	title="Страница не найдена | Такси Нарочь"
+	description="Запрашиваемая страница не найдена. Вернитесь на главную или свяжитесь с водителем такси Нарочь для заказа поездки."
+>
+	<Hero 
+		badge="Ошибка 404"
+		title="Ой! Такая страница <span>не найдена</span>"
+		description="Возможно, адрес был введен неверно или страница переехала. Но не волнуйтесь — наше такси всегда на связи и готово к поездке!"
+	/>
+
+	<section style="padding: 60px 0; text-align: center; background: #ffffff;">
+		<div class="container">
+			<h2 style="font-size: 22px; margin-bottom: 30px; font-weight: 700; color: var(--bg-brand-dark);">
+				Что вы хотите сделать?
+			</h2>
+			<div class="cta-buttons" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+				<a href="/" class="btn btn-call" style="background: var(--bg-brand-dark);">
+					🏠 На главную страницу
+				</a>
+				<a href="tel:+375333515926" class="btn btn-call">
+					📞 Позвонить водителю
+				</a>
+			</div>
+		</div>
+	</section>
+</Layout>
