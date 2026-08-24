@@ -4,193 +4,893 @@ import Hero from "../components/Hero.astro";
 import RouteCard from "../components/RouteCard.astro";
 import Faq from "../components/Faq.astro";
 import { localRoutes } from "../data/localRoutes";
+
+const phoneDigits = "375333515926";
 ---
 
 <Layout
-  title="Такси Нарочь — Мядельский район: официальный номер телефона для заказа"
-  description="Заказать пригородное такси из к.п. Нарочь в деревни, агрогородки и хутора Мядельского района. Официальный круглосуточный телефон для заказа поездок по фиксированной цене, чеки."
+  title="Такси Нарочь и Мядельский район | Деревни, озёра, базы отдыха"
+  description="Такси из Нарочи по Мядельскому району: деревни, агрогородки, дачи, базы отдыха и озёра. Поездки из Нарочи и обратно, предварительный заказ и расчёт стоимости."
 >
-  
+
   <Hero
-    badge="Локальные поездки"
-    title="Такси Нарочь — <span>Поездки по всему району</span>"
-    description="Быстро, бережно и пунктуально доставим вас в любой населенный пункт Мядельского края, на дачу, озеро или базу отдыха."
+    badge="Такси по Мядельскому району"
+    title="Такси Нарочь — <span>поездки по району</span>"
+    description="Поездки из Нарочи в населённые пункты Мядельского района, к озёрам, базам отдыха, агроусадьбам и на дачные участки. Можно заказать автомобиль заранее."
   />
 
+
+  <!-- Основной блок -->
   <section class="suburb-section">
     <div class="container">
-      <h2 class="section-title">Прайс-лист на пригородные маршруты</h2>
+
+      <h2 class="section-title">
+        Такси из Нарочи по Мядельскому району
+      </h2>
+
+      <p class="section-subtitle">
+        Заберём вас в Нарочи и доставим в нужный населённый пункт,
+        на дачу, к месту отдыха или другому указанному адресу.
+        Обратную поездку также можно заказать заранее.
+      </p>
+
+
+      <div class="local-intro">
+
+        <div class="local-intro-text">
+
+          <div class="route-label">
+            Поездки из Нарочи
+          </div>
+
+          <h3>
+            Нарочь → деревня, дача или база отдыха
+          </h3>
+
+          <p>
+            Если вам нужно добраться из Нарочи в другой населённый пункт
+            Мядельского района, можно заранее заказать такси до нужного адреса.
+          </p>
+
+          <p>
+            При заказе сообщите точку отправления и место назначения.
+            Согласуем маршрут, стоимость и время подачи автомобиля.
+          </p>
+
+        </div>
+
+
+        <div class="local-intro-action">
+
+          <strong>
+            Нужна поездка?
+          </strong>
+
+          <span>
+            Назовите адрес — рассчитаем стоимость.
+          </span>
+
+          <a
+            href={`tel:+${phoneDigits}`}
+            class="btn btn-call"
+            aria-label="Позвонить и заказать такси по Мядельскому району"
+          >
+            📞 Заказать такси
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <h2 class="routes-title">
+        Популярные пригородные направления
+      </h2>
+
 
       <div class="search-container">
+
+        <label
+          for="suburbSearch"
+          class="search-label"
+        >
+          Найти населённый пункт
+        </label>
+
         <input
           type="text"
           id="suburbSearch"
-          placeholder="🔍 Введите название деревни для быстрого поиска..."
-          aria-label="Поиск деревни"
+          placeholder="Например: Мядель, Купа, Нарочанка..."
+          aria-label="Поиск населённого пункта"
+          autocomplete="off"
         />
+
       </div>
 
-      <div id="noResults" class="no-results" style="display: none;">
-        Населенный пункт не найден. Пожалуйста, свяжитесь с нами по телефону —
-        мы рассчитаем стоимость поездки вручную.
+
+      <div
+        id="noResults"
+        class="no-results"
+        style="display: none;"
+      >
+        <p>
+          Населённый пункт не найден в списке.
+        </p>
+
+        <p>
+          Позвоните нам — рассчитаем стоимость поездки
+          по нужному адресу.
+        </p>
+
+        <a
+          href={`tel:+${phoneDigits}`}
+          class="btn btn-call small-call"
+        >
+          📞 Узнать стоимость
+        </a>
       </div>
+
 
       <div class="suburb-grid">
+
         {
           localRoutes.map((route) => (
-            <RouteCard name={route.name} price={route.price} />
+            <RouteCard
+              name={route.name}
+              price={route.price}
+            />
           ))
         }
+
       </div>
+
 
       <div class="suburb-alert">
+
         <p>
-          <strong>Информация для пассажиров:</strong> Указана стоимость прямой поездки
-          из пункта А в пункт Б (действует туда или обратно) без промежуточных остановок
-          и отклонений от маршрута. Любые остановки в пути и время ожидания оговариваются
-          и оплачиваются отдельно.
+          <strong>Важно:</strong>
+          указанная стоимость относится к прямой поездке
+          по согласованному маршруту. Дополнительные остановки,
+          заезды по другим адресам и ожидание автомобиля
+          согласовываются отдельно.
         </p>
+
       </div>
+
     </div>
   </section>
 
-  <!-- Блок сервиса (переключаем на белый фон) -->
+
+  <!-- Обратные поездки -->
+  <section class="return-local">
+    <div class="container">
+
+      <div class="return-local-card">
+
+        <div>
+
+          <div class="route-label">
+            Обратная поездка
+          </div>
+
+          <h2>
+            Такси из района обратно в Нарочь
+          </h2>
+
+          <p>
+            Нужно вернуться в Нарочь после поездки за город,
+            с дачи или из другого населённого пункта?
+            Автомобиль можно заказать заранее на нужную дату и время.
+          </p>
+
+          <p>
+            При заказе сообщите адрес, откуда нужно забрать пассажира,
+            и конечную точку поездки.
+          </p>
+
+        </div>
+
+
+        <div class="return-local-action">
+
+          <a
+            href={`tel:+${phoneDigits}`}
+            class="btn btn-call"
+          >
+            📞 Заказать поездку
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Куда можно заказать -->
+  <section class="destinations-local">
+    <div class="container">
+
+      <h2 class="section-title">
+        Куда можно заказать такси из Нарочи
+      </h2>
+
+      <p class="section-subtitle">
+        Поездки не ограничиваются направлениями из прайс-листа.
+        Если нужного адреса нет в списке, просто сообщите его при заказе.
+      </p>
+
+
+      <div class="site-grid">
+
+        <div
+          class="site-card"
+          style="border-bottom-color: var(--brand-orange);"
+        >
+          <h3>Населённые пункты</h3>
+
+          <p>
+            Деревни, агрогородки и другие населённые пункты
+            Мядельского района.
+          </p>
+        </div>
+
+
+        <div
+          class="site-card"
+          style="border-bottom-color: var(--brand-orange);"
+        >
+          <h3>Дачи и частные адреса</h3>
+
+          <p>
+            Поездки к дачным участкам, частным домам
+            и другим адресам, которые вы укажете при заказе.
+          </p>
+        </div>
+
+
+        <div
+          class="site-card"
+          style="border-bottom-color: var(--brand-orange);"
+        >
+          <h3>Озёра и места отдыха</h3>
+
+          <p>
+            Можно заказать поездку к озеру, базе отдыха,
+            агроусадьбе или другому месту в районе.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Сервис -->
   <section class="details-local">
     <div class="container">
-      <h2 class="section-title">Комфорт в локальных поездках</h2>
+
+      <h2 class="section-title">
+        Удобные поездки по району
+      </h2>
+
       <div class="site-grid">
+
         <div
           class="site-card"
           style="border-bottom-color: var(--brand-orange);"
         >
-          <h4>Пунктуальность и подача</h4>
+          <h3>Предварительный заказ</h3>
+
           <p>
-            Отлично знаем расположение всех деревень, хуторов, агроусадеб и баз
-            отдыха Мядельского района. Машина прибудет точно в назначенное
-            время.
+            Если поездка нужна в определённое время,
+            автомобиль можно заказать заранее.
           </p>
         </div>
+
+
         <div
           class="site-card"
           style="border-bottom-color: var(--brand-orange);"
         >
-          <h4>Помощь с покупками и багажом</h4>
+          <h3>Помощь с багажом</h3>
+
           <p>
-            Если вы возвращаетесь со свежими продуктами с рынка, тяжелыми
-            сумками или инвентарем для отдыха, водитель бережно разместит всё в
-            чистом багажнике.
+            Поможем загрузить и выгрузить сумки, чемоданы
+            и другие вещи.
           </p>
         </div>
+
+
         <div
           class="site-card"
           style="border-bottom-color: var(--brand-orange);"
         >
-          <h4>Предварительный заказ</h4>
+          <h3>Маршрут по вашему адресу</h3>
+
           <p>
-            Для поездок в утреннее время (например, к пригородному автобусу или
-            поезду) вы можете забронировать автомобиль заранее накануне вечером.
+            Не нашли нужный населённый пункт в списке?
+            Сообщите адрес — рассчитаем поездку отдельно.
           </p>
         </div>
+
       </div>
+
     </div>
   </section>
 
+
+  <!-- Как заказать -->
+  <section class="booking-local">
+    <div class="container">
+
+      <h2 class="section-title">
+        Как заказать такси по Мядельскому району
+      </h2>
+
+      <div class="booking-steps">
+
+        <div class="booking-step">
+
+          <div class="booking-number">
+            1
+          </div>
+
+          <div>
+            <h3>
+              Сообщите адрес
+            </h3>
+
+            <p>
+              Назовите место, откуда нужно забрать пассажира,
+              и конечный адрес.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="booking-step">
+
+          <div class="booking-number">
+            2
+          </div>
+
+          <div>
+            <h3>
+              Согласуем стоимость
+            </h3>
+
+            <p>
+              Рассчитаем поездку и согласуем удобное время подачи автомобиля.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="booking-step">
+
+          <div class="booking-number">
+            3
+          </div>
+
+          <div>
+            <h3>
+              Едем по согласованному маршруту
+            </h3>
+
+            <p>
+              Автомобиль подаётся к указанному адресу
+              и доставляет вас непосредственно к месту назначения.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="booking-final">
+
+        <p>
+          Нужна поездка из Нарочи по району?
+        </p>
+
+        <a
+          href={`tel:+${phoneDigits}`}
+          class="btn btn-call"
+        >
+          📞 +375 (33) 351-59-26
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+
   <Faq />
+
 </Layout>
+
 
 <script>
   const searchInput = document.getElementById(
     "suburbSearch",
-  ) as HTMLInputElement;
+  ) as HTMLInputElement | null;
+
   const routeItems = document.querySelectorAll(".route-item");
   const noResultsMessage = document.getElementById("noResults");
 
   if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      const target = e.target as HTMLInputElement;
-      const searchValue = target.value.toLowerCase().trim();
+    searchInput.addEventListener("input", (event) => {
+
+      const target = event.target as HTMLInputElement;
+
+      const searchValue = target.value
+        .toLowerCase()
+        .trim();
+
       let hasVisibleItems = false;
 
       routeItems.forEach((item) => {
-        const htmlItem = item as HTMLElement;
-        const routeName = htmlItem.getAttribute("data-name") || "";
 
-        if (routeName.includes(searchValue)) {
+        const htmlItem = item as HTMLElement;
+
+        const routeName =
+          htmlItem
+            .getAttribute("data-name")
+            ?.toLowerCase() || "";
+
+        if (
+          searchValue === "" ||
+          routeName.includes(searchValue)
+        ) {
           htmlItem.style.display = "flex";
           hasVisibleItems = true;
         } else {
           htmlItem.style.display = "none";
         }
+
       });
 
       if (noResultsMessage) {
-        noResultsMessage.style.display = hasVisibleItems ? "none" : "block";
+        noResultsMessage.style.display =
+          hasVisibleItems ? "none" : "block";
       }
+
     });
   }
 </script>
 
+
 <style>
+
+  /* =========================================================
+     ОСНОВНОЙ БЛОК
+     ========================================================= */
+
   .suburb-section {
     padding: 60px 0;
     background: var(--bg-light);
   }
+
+  .section-subtitle {
+    text-align: center;
+    color: #64748B;
+    margin-top: -30px;
+    margin-bottom: 40px;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .route-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #FFF1E8;
+    color: var(--brand-orange-hover);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+
+  /* =========================================================
+     ВВОДНЫЙ КОММЕРЧЕСКИЙ БЛОК
+     ========================================================= */
+
+  .local-intro {
+    max-width: 1000px;
+    margin: 0 auto 40px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 30px;
+    align-items: center;
+    padding: 35px;
+    border-radius: 20px;
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 6px 25px rgba(15, 23, 42, 0.05);
+  }
+
+  .local-intro-text h3 {
+    color: #0F172A;
+    font-size: 27px;
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+
+  .local-intro-text p {
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+
+  .local-intro-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .local-intro-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 25px;
+    border-radius: 16px;
+    background: var(--bg-brand-dark);
+  }
+
+  .local-intro-action strong {
+    color: #ffffff;
+    font-size: 18px;
+  }
+
+  .local-intro-action span {
+    color: #CBD5E1;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .local-intro-action .btn {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+
+  /* =========================================================
+     ЗАГОЛОВОК ПРАЙСА
+     ========================================================= */
+
+  .routes-title {
+    max-width: 1000px;
+    margin: 0 auto 22px;
+    color: #0F172A;
+    font-size: 24px;
+    text-align: center;
+  }
+
+
+  /* =========================================================
+     ПОИСК
+     ========================================================= */
+
   .search-container {
     max-width: 600px;
-    margin: -20px auto 40px auto;
+    margin: 0 auto 35px;
     padding: 0 10px;
   }
+
+  .search-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #334155;
+  }
+
   #suburbSearch {
     width: 100%;
-    padding: 14px 20px;
+    box-sizing: border-box;
+    padding: 15px 20px;
     font-size: 16px;
     font-family: inherit;
-    border: 2px solid #e2e8f0;
+    border: 2px solid #E2E8F0;
     border-radius: 12px;
     background: #ffffff;
     color: var(--bg-brand-dark);
-    transition: all 0.2s ease;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
   }
+
+  #suburbSearch::placeholder {
+    color: #94A3B8;
+  }
+
   #suburbSearch:focus {
     outline: none;
     border-color: var(--brand-orange);
-    background: #ffffff;
     box-shadow: 0 4px 12px rgba(255, 132, 61, 0.1);
   }
+
   .no-results {
-    text-align: center;
     max-width: 600px;
-    margin: 20px auto;
-    padding: 20px;
+    margin: 20px auto 35px;
+    padding: 25px;
     background: #ffffff;
     color: #475569;
     border-radius: 12px;
     font-size: 15px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+    line-height: 1.6;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
   }
+
+  .no-results p {
+    margin: 0;
+  }
+
+  .no-results p + p {
+    margin-top: 5px;
+  }
+
+  .small-call {
+    margin-top: 18px;
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+
+  /* =========================================================
+     КАРТОЧКИ
+     ========================================================= */
 
   .suburb-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(340px, 1fr)
+    );
     gap: 12px;
     max-width: 1000px;
     margin: 0 auto;
   }
+
   .suburb-alert {
     text-align: center;
     max-width: 700px;
-    margin: 40px auto 0 auto;
-    background: #fff8e1;
-    border: 1px solid #ffe082;
+    margin: 40px auto 0;
+    background: #FFF8E1;
+    border: 1px solid #FFE082;
     padding: 18px;
     border-radius: 16px;
-    color: #b78103;
+    color: #B78103;
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.6;
   }
+
+
+  /* =========================================================
+     ОБРАТНЫЕ ПОЕЗДКИ
+     ========================================================= */
+
+  .return-local {
+    padding: 60px 0;
+    background: #ffffff;
+  }
+
+  .return-local-card {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 35px;
+    align-items: center;
+    padding: 35px;
+    border-radius: 20px;
+    background: #FFF7F2;
+    border: 1px solid #FFE2D2;
+  }
+
+  .return-local-card h2 {
+    color: #0F172A;
+    font-size: 27px;
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+
+  .return-local-card p {
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+
+  .return-local-card p:last-child {
+    margin-bottom: 0;
+  }
+
+  .return-local-action .btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+
+  /* =========================================================
+     КУДА МОЖНО ЗАКАЗАТЬ
+     ========================================================= */
+
+  .destinations-local {
+    padding: 60px 0;
+    background: var(--bg-light);
+  }
+
+  .destinations-local .site-card {
+    border-bottom-color: var(--brand-orange);
+  }
+
+  .destinations-local .site-card h3 {
+    color: #0F172A;
+    font-size: 19px;
+    margin-bottom: 10px;
+  }
+
+  .destinations-local .site-card p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+
+  /* =========================================================
+     СЕРВИС
+     ========================================================= */
 
   .details-local {
     padding: 60px 0;
     background: #ffffff;
   }
+
+
+  /* =========================================================
+     КАК ЗАКАЗАТЬ
+     ========================================================= */
+
+  .booking-local {
+    padding: 60px 0;
+    background: var(--bg-light);
+  }
+
+  .booking-steps {
+    max-width: 850px;
+    margin: 0 auto;
+    display: grid;
+    gap: 15px;
+  }
+
+  .booking-step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 18px;
+    align-items: start;
+    padding: 22px;
+    border-radius: 15px;
+    background: #ffffff;
+  }
+
+  .booking-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--brand-orange);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+  }
+
+  .booking-step h3 {
+    color: #0F172A;
+    font-size: 17px;
+    margin-bottom: 5px;
+  }
+
+  .booking-step p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .booking-final {
+    margin: 35px auto 0;
+    text-align: center;
+  }
+
+  .booking-final p {
+    margin-bottom: 14px;
+    color: #334155;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+
+  /* =========================================================
+     АДАПТИВ
+     ========================================================= */
+
+  @media (max-width: 850px) {
+
+    .local-intro,
+    .return-local-card {
+      grid-template-columns: 1fr;
+    }
+
+    .local-intro-action,
+    .return-local-action {
+      max-width: 350px;
+    }
+
+    .local-intro-action .btn,
+    .return-local-action .btn {
+      width: 100%;
+    }
+  }
+
+
+  @media (max-width: 600px) {
+
+    .suburb-section,
+    .return-local,
+    .destinations-local,
+    .details-local,
+    .booking-local {
+      padding: 50px 0;
+    }
+
+    .section-subtitle {
+      margin-top: -20px;
+      margin-bottom: 30px;
+    }
+
+    .local-intro,
+    .return-local-card {
+      padding: 25px;
+    }
+
+    .local-intro-text h3,
+    .return-local-card h2 {
+      font-size: 24px;
+    }
+
+    .routes-title {
+      font-size: 21px;
+    }
+
+    .suburb-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .booking-step {
+      grid-template-columns: 40px 1fr;
+      gap: 13px;
+      padding: 18px;
+    }
+  }
+
 </style>

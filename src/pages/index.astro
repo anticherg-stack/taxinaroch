@@ -1,8 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Hero from "../components/Hero.astro";
 import Faq from "../components/Faq.astro";
-import SeoSchema from "../components/SeoSchema.astro";
 
 const phonePrimary = "375333515926";
 const phoneSecondary = "375447490690";
@@ -16,72 +14,126 @@ const viberUrl = "viber://chat?number=%2B375333515926";
   title="Такси Нарочь — заказать такси в Нарочи | Минск, аэропорт, санатории"
   description="Такси в Нарочи и трансферы из Нарочи в Минск, Национальный аэропорт и другие города Беларуси. Поездки по Нарочи, в санатории и Мядель. Заказ заранее по телефону и в мессенджерах."
 >
-  <SeoSchema />
 
-  <Hero
-    title="Такси в Нарочи — поездки по Нарочи и трансферы по Беларуси"
-    description="Такси по курортному посёлку Нарочь, поездки в Мядель и другие города, трансферы в Минск и Национальный аэропорт, поездки в санатории."
-    badge="Такси Нарочь"
-  />
+  <!-- =========================
+       HERO
+       ========================= -->
 
-  <!-- Быстрый заказ -->
-  <section class="quick-order" aria-label="Заказать такси в Нарочи">
+  <section class="hero">
+    <img
+      src="/sunset.webp"
+      alt="Такси Нарочь — поездки в Минск и аэропорт"
+      class="hero-image"
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+    />
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+
+      <div class="hero-badge">
+        Такси Нарочь
+      </div>
+
+      <h1>
+        Такси в Нарочи —
+        <span>поездки по Нарочи и трансферы по Беларуси</span>
+      </h1>
+
+      <p>
+        Такси по курортному посёлку Нарочь, поездки в Мядель и другие города,
+        трансферы в Минск и Национальный аэропорт, поездки в санатории.
+      </p>
+
+      <div class="hero-actions">
+        <a
+          href={`tel:+${phonePrimary}`}
+          class="btn btn-primary"
+        >
+          📞 Заказать такси
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =========================
+       QUICK ORDER
+       ========================= -->
+
+  <section class="quick-order">
     <div class="container">
+
       <div class="quick-order-inner">
-        <div class="quick-order-text">
-          <p class="eyebrow">Заказать такси</p>
-          <h2>Нужно такси в Нарочи?</h2>
+
+        <div class="quick-text">
+          <div class="eyebrow">
+            Заказать такси
+          </div>
+
+          <h2>
+            Нужно такси в Нарочи?
+          </h2>
+
           <p>
             Позвоните или напишите нам в удобном мессенджере.
             Междугороднюю поездку можно заказать заранее.
           </p>
         </div>
 
-        <div class="quick-order-actions">
+        <div class="quick-actions">
+
           <a
             href={`tel:+${phonePrimary}`}
-            class="quick-btn quick-btn-primary"
-            aria-label="Позвонить и заказать такси"
+            class="quick-btn primary"
           >
             📞 Позвонить
           </a>
 
           <a
             href={whatsappUrl}
-            class="quick-btn quick-btn-whatsapp"
+            class="quick-btn whatsapp"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Написать в WhatsApp"
           >
             WhatsApp
           </a>
 
           <a
             href={telegramUrl}
-            class="quick-btn quick-btn-telegram"
+            class="quick-btn telegram"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Написать в Telegram"
           >
             Telegram
           </a>
 
           <a
             href={viberUrl}
-            class="quick-btn quick-btn-viber"
-            aria-label="Написать в Viber"
+            class="quick-btn viber"
           >
             Viber
           </a>
+
         </div>
+
       </div>
+
     </div>
   </section>
 
-  <!-- Основные услуги -->
-  <section class="services" aria-labelledby="services-title">
+
+  <!-- =========================
+       SERVICES
+       ========================= -->
+
+  <section class="section services">
     <div class="container">
-      <h2 id="services-title" class="section-title">
+
+      <h2 class="section-title">
         Такси и трансферы в Нарочи
       </h2>
 
@@ -92,99 +144,177 @@ const viberUrl = "viber://chat?number=%2B375333515926";
       </p>
 
       <div class="service-grid">
-        <a href="/taxi-naroch-minsk" class="service-card">
-          <span class="service-icon">🚕</span>
-          <h3>Нарочь — Минск</h3>
+
+        <a
+          href="/taxi-naroch-minsk"
+          class="service-card"
+        >
+          <div class="service-icon">🚕</div>
+
+          <h3>
+            Нарочь — Минск
+          </h3>
+
           <p>
             Такси из Нарочи в Минск и обратно. Заберём от дома,
             гостиницы, санатория или другого удобного адреса.
           </p>
-          <span class="service-link">Подробнее →</span>
+
+          <span>
+            Подробнее →
+          </span>
         </a>
 
-        <a href="/taxi-naroch-minsk" class="service-card">
-          <span class="service-icon">✈️</span>
-          <h3>Нарочь — аэропорт Минск</h3>
+
+        <a
+          href="/taxi-naroch-minsk"
+          class="service-card"
+        >
+          <div class="service-icon">✈️</div>
+
+          <h3>
+            Нарочь — аэропорт Минск
+          </h3>
+
           <p>
-            Трансфер в Национальный аэропорт Минск. Можно заранее
-            согласовать дату и время поездки.
+            Трансфер в Национальный аэропорт Минск.
+            Можно заранее согласовать дату и время поездки.
           </p>
-          <span class="service-link">Подробнее →</span>
+
+          <span>
+            Подробнее →
+          </span>
         </a>
 
-        <a href="/sanatorii" class="service-card">
-          <span class="service-icon">🏨</span>
-          <h3>Такси в санатории</h3>
+
+        <a
+          href="/sanatorii"
+          class="service-card"
+        >
+          <div class="service-icon">🏨</div>
+
+          <h3>
+            Такси в санатории
+          </h3>
+
           <p>
             Поездки из Минска, аэропорта и Нарочи до санаториев
             курортной зоны Нарочь.
           </p>
-          <span class="service-link">Санатории →</span>
+
+          <span>
+            Санатории →
+          </span>
         </a>
 
-        <a href="/prigorod" class="service-card">
-          <span class="service-icon">📍</span>
-          <h3>Нарочь и пригород</h3>
+
+        <a
+          href="/prigorod"
+          class="service-card"
+        >
+          <div class="service-icon">📍</div>
+
+          <h3>
+            Нарочь и пригород
+          </h3>
+
           <p>
             Поездки в Мядель, Поставы, Вилейку и другие населённые
             пункты Мядельского района и Беларуси.
           </p>
-          <span class="service-link">Направления →</span>
+
+          <span>
+            Направления →
+          </span>
         </a>
+
       </div>
+
     </div>
   </section>
 
-  <!-- Преимущества -->
-  <section class="features" aria-labelledby="features-title">
+
+  <!-- =========================
+       FEATURES
+       ========================= -->
+
+  <section class="section features">
     <div class="container">
-      <h2 id="features-title" class="section-title">
+
+      <h2 class="section-title">
         Почему выбирают наше такси
       </h2>
 
       <div class="feature-grid">
+
         <div class="feature-card">
           <div class="feature-icon">🚗</div>
-          <h3>Комфортный универсал</h3>
+
+          <h3>
+            Комфортный автомобиль
+          </h3>
+
           <p>
-            Автомобиль подходит для поездок до 4 пассажиров и имеет
-            вместительный багажник.
+            Автомобиль подходит для поездок до 4 пассажиров
+            и имеет вместительный багажник.
           </p>
         </div>
 
+
         <div class="feature-card">
           <div class="feature-icon">🧳</div>
-          <h3>Багаж и велосипед</h3>
+
+          <h3>
+            Багаж и велосипед
+          </h3>
+
           <p>
             Можно взять с собой дорожные вещи и велосипед.
             Возможность перевозки лучше согласовать при заказе.
           </p>
         </div>
 
+
         <div class="feature-card">
           <div class="feature-icon">📅</div>
-          <h3>Заказ заранее</h3>
+
+          <h3>
+            Заказ заранее
+          </h3>
+
           <p>
             Междугороднюю поездку можно забронировать заранее,
             указав дату, время и адрес подачи.
           </p>
         </div>
 
+
         <div class="feature-card">
           <div class="feature-icon">💳</div>
-          <h3>Удобная оплата</h3>
+
+          <h3>
+            Удобная оплата
+          </h3>
+
           <p>
             Оплатить поездку можно наличными или банковской картой.
           </p>
         </div>
+
       </div>
+
     </div>
   </section>
 
-  <!-- Маршруты и цены -->
-  <section class="prices" id="tariffs" aria-labelledby="prices-title">
+
+  <!-- =========================
+       PRICES
+       ========================= -->
+
+  <section class="section prices">
     <div class="container">
-      <h2 id="prices-title" class="section-title">
+
+      <h2 class="section-title">
         Популярные маршруты и цены
       </h2>
 
@@ -193,8 +323,10 @@ const viberUrl = "viber://chat?number=%2B375333515926";
         Точную стоимость поездки уточняйте при заказе.
       </p>
 
-      <div class="table-responsive">
+      <div class="price-table-wrapper">
+
         <table class="price-table">
+
           <thead>
             <tr>
               <th>Маршрут</th>
@@ -204,84 +336,115 @@ const viberUrl = "viber://chat?number=%2B375333515926";
           </thead>
 
           <tbody>
+
             <tr>
               <td>
                 Такси по курортному посёлку Нарочь
               </td>
-              <td>от 10 BYN</td>
+
+              <td>
+                от 10 BYN
+              </td>
+
               <td>
                 <a
                   href={`tel:+${phonePrimary}`}
-                  class="route-call-btn"
-                  title="Заказать такси по Нарочи"
-                  aria-label="Позвонить и заказать такси по Нарочи"
+                  class="call-small"
+                  aria-label="Заказать такси по Нарочи"
                 >
                   📞
                 </a>
               </td>
             </tr>
 
+
             <tr>
-              <td>Нарочь — Мядель</td>
-              <td>от 25 BYN</td>
+              <td>
+                Нарочь — Мядель
+              </td>
+
+              <td>
+                от 25 BYN
+              </td>
+
               <td>
                 <a
                   href={`tel:+${phonePrimary}`}
-                  class="route-call-btn"
-                  title="Заказать такси Нарочь — Мядель"
-                  aria-label="Позвонить и заказать такси Нарочь Мядель"
+                  class="call-small"
+                  aria-label="Заказать такси Нарочь Мядель"
                 >
                   📞
                 </a>
               </td>
             </tr>
 
+
             <tr>
-              <td>Минск — Нарочь</td>
-              <td>от 220 BYN</td>
+              <td>
+                Минск — Нарочь
+              </td>
+
+              <td>
+                от 220 BYN
+              </td>
+
               <td>
                 <a
                   href={`tel:+${phonePrimary}`}
-                  class="route-call-btn"
-                  title="Заказать такси Минск — Нарочь"
-                  aria-label="Позвонить и заказать такси Минск Нарочь"
+                  class="call-small"
+                  aria-label="Заказать такси Минск Нарочь"
                 >
                   📞
                 </a>
               </td>
             </tr>
 
+
             <tr>
-              <td>Нарочь — Национальный аэропорт Минск</td>
-              <td>от 220 BYN</td>
+              <td>
+                Нарочь — Национальный аэропорт Минск
+              </td>
+
+              <td>
+                от 220 BYN
+              </td>
+
               <td>
                 <a
                   href={`tel:+${phonePrimary}`}
-                  class="route-call-btn"
-                  title="Заказать такси Нарочь — аэропорт Минск"
-                  aria-label="Позвонить и заказать такси Нарочь аэропорт Минск"
+                  class="call-small"
+                  aria-label="Заказать такси Нарочь аэропорт Минск"
                 >
                   📞
                 </a>
               </td>
             </tr>
 
+
             <tr>
-              <td>Нарочь — Поставы</td>
-              <td>от 50 BYN</td>
+              <td>
+                Нарочь — Поставы
+              </td>
+
+              <td>
+                от 50 BYN
+              </td>
+
               <td>
                 <a
                   href={`tel:+${phonePrimary}`}
-                  class="route-call-btn"
-                  title="Заказать такси Нарочь — Поставы"
-                  aria-label="Позвонить и заказать такси Нарочь Поставы"
+                  class="call-small"
+                  aria-label="Заказать такси Нарочь Поставы"
                 >
                   📞
                 </a>
               </td>
             </tr>
+
           </tbody>
+
         </table>
+
       </div>
 
       <p class="price-note">
@@ -289,68 +452,103 @@ const viberUrl = "viber://chat?number=%2B375333515926";
         Дополнительные заезды, остановки или ожидание могут влиять
         на итоговую стоимость.
       </p>
+
     </div>
   </section>
 
-  <!-- Как заказать -->
-  <section class="how-to-order" aria-labelledby="order-title">
+
+  <!-- =========================
+       HOW TO ORDER
+       ========================= -->
+
+  <section class="section how-order">
     <div class="container">
-      <h2 id="order-title" class="section-title">
+
+      <h2 class="section-title">
         Как заказать такси в Нарочи
       </h2>
 
       <div class="steps-grid">
-        <div class="step-card">
-          <span class="step-number">1</span>
-          <h3>Позвоните или напишите</h3>
+
+        <div class="step">
+          <div class="step-number">1</div>
+
+          <h3>
+            Позвоните или напишите
+          </h3>
+
           <p>
             Свяжитесь с нами по телефону или через удобный мессенджер.
           </p>
         </div>
 
-        <div class="step-card">
-          <span class="step-number">2</span>
-          <h3>Сообщите маршрут</h3>
+
+        <div class="step">
+          <div class="step-number">2</div>
+
+          <h3>
+            Сообщите маршрут
+          </h3>
+
           <p>
             Назовите адрес подачи, пункт назначения, дату и время поездки.
           </p>
         </div>
 
-        <div class="step-card">
-          <span class="step-number">3</span>
-          <h3>Получите стоимость</h3>
+
+        <div class="step">
+          <div class="step-number">3</div>
+
+          <h3>
+            Согласуйте стоимость
+          </h3>
+
           <p>
             Перед поездкой согласуем маршрут и стоимость трансфера.
           </p>
         </div>
 
-        <div class="step-card">
-          <span class="step-number">4</span>
-          <h3>Едем по маршруту</h3>
+
+        <div class="step">
+          <div class="step-number">4</div>
+
+          <h3>
+            Едем по маршруту
+          </h3>
+
           <p>
             Автомобиль подаётся в согласованное место и время.
           </p>
         </div>
+
       </div>
+
     </div>
   </section>
 
-  <!-- Аэропорт -->
-  <section class="airport" aria-labelledby="airport-title">
-    <div class="container">
-      <div class="airport-box">
-        <div>
-          <p class="eyebrow">Трансфер в аэропорт</p>
 
-          <h2 id="airport-title">
+  <!-- =========================
+       AIRPORT
+       ========================= -->
+
+  <section class="section airport">
+    <div class="container">
+
+      <div class="airport-box">
+
+        <div>
+
+          <div class="eyebrow">
+            Трансфер в аэропорт
+          </div>
+
+          <h2>
             Такси Нарочь ↔ Национальный аэропорт Минск
           </h2>
 
           <p>
             Нужен трансфер из Нарочи в аэропорт или из аэропорта
-            в Нарочь? Поездку можно заказать заранее. При встрече
-            в аэропорту отслеживаем время прилёта и ориентируемся
-            на фактическое время прибытия рейса.
+            в Нарочь? Поездку можно заказать заранее.
           </p>
 
           <ul>
@@ -359,59 +557,91 @@ const viberUrl = "viber://chat?number=%2B375333515926";
             <li>Помощь с багажом</li>
             <li>Оплата наличными или картой</li>
           </ul>
+
         </div>
 
         <div class="airport-actions">
+
           <a
             href={`tel:+${phonePrimary}`}
-            class="btn btn-call airport-btn"
+            class="btn btn-primary"
           >
             📞 Заказать трансфер
           </a>
 
           <a
             href="/taxi-naroch-minsk"
-            class="secondary-link"
+            class="airport-link"
           >
             Подробнее о трансферах →
           </a>
+
         </div>
+
       </div>
+
     </div>
   </section>
 
-  <!-- Официальный перевозчик -->
-  <section class="trust" aria-labelledby="trust-title">
+
+  <!-- =========================
+       TRUST
+       ========================= -->
+
+  <section class="trust">
     <div class="container">
-      <div class="trust-content">
-        <div class="trust-icon">✓</div>
+
+      <div class="trust-inner">
+
+        <div class="trust-check">
+          ✓
+        </div>
 
         <div>
-          <h2 id="trust-title">Официальный перевозчик</h2>
+
+          <h2>
+            Официальный перевозчик
+          </h2>
 
           <p>
             Работаем официально. По окончании поездки предоставляется
             кассовый чек.
           </p>
 
-          <p class="trust-details">
+          <small>
             ИП Курашас А. · УНП 693213054 · зарегистрировано Мядельским РИК.
-          </p>
+          </small>
+
         </div>
+
       </div>
+
     </div>
   </section>
 
-  <!-- FAQ -->
+
+  <!-- =========================
+       FAQ
+       ========================= -->
+
   <Faq />
 
-  <!-- Финальный CTA -->
-  <section class="final-cta" aria-labelledby="final-title">
-    <div class="container">
-      <div class="final-cta-inner">
-        <p class="eyebrow">Такси Нарочь</p>
 
-        <h2 id="final-title">
+  <!-- =========================
+       FINAL CTA
+       ========================= -->
+
+  <section class="final-cta">
+
+    <div class="container">
+
+      <div class="final-content">
+
+        <div class="eyebrow">
+          Такси Нарочь
+        </div>
+
+        <h2>
           Нужно заказать такси?
         </h2>
 
@@ -421,29 +651,158 @@ const viberUrl = "viber://chat?number=%2B375333515926";
         </p>
 
         <div class="final-actions">
+
           <a
             href={`tel:+${phonePrimary}`}
-            class="btn btn-call"
+            class="btn btn-primary"
           >
             📞 +375 (33) 351-59-26
           </a>
 
           <a
             href={`tel:+${phoneSecondary}`}
-            class="btn btn-secondary"
+            class="btn btn-dark"
           >
             +375 (44) 749-06-90
           </a>
+
         </div>
+
       </div>
+
     </div>
+
   </section>
+
 </Layout>
 
+
 <style>
-  /* =========================
+
+  /* =========================================
+     HERO
+     ========================================= */
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    color: #fff;
+  }
+
+  .hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(
+        135deg,
+        rgba(27, 30, 54, 0.78),
+        rgba(15, 17, 34, 0.82)
+      );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-top: 80px;
+    padding-bottom: 80px;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 6px 14px;
+    border-radius: 30px;
+    background: var(--brand-orange);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+
+  .hero h1 {
+    max-width: 900px;
+    margin: 0 auto 22px;
+    font-size: 42px;
+    line-height: 1.18;
+    font-weight: 800;
+    text-shadow: 0 3px 12px rgba(0,0,0,.5);
+  }
+
+  .hero h1 span {
+    color: var(--brand-orange);
+  }
+
+  .hero p {
+    max-width: 760px;
+    margin: 0 auto 35px;
+    color: #e2e8f0;
+    font-size: 18px;
+    line-height: 1.7;
+    text-shadow: 0 2px 7px rgba(0,0,0,.5);
+  }
+
+
+  /* =========================================
+     BUTTONS
+     ========================================= */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 14px 26px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 800;
+    transition:
+      transform .2s ease,
+      background-color .2s ease,
+      box-shadow .2s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-primary {
+    background: var(--brand-orange);
+    color: #fff;
+    box-shadow:
+      0 5px 18px rgba(255,132,61,.3);
+  }
+
+  .btn-primary:hover {
+    background: var(--brand-orange-hover);
+  }
+
+  .btn-dark {
+    background: var(--bg-brand-dark);
+    color: #fff;
+  }
+
+
+  /* =========================================
      QUICK ORDER
-     ========================= */
+     ========================================= */
 
   .quick-order {
     padding: 30px 0;
@@ -458,36 +817,36 @@ const viberUrl = "viber://chat?number=%2B375333515926";
     gap: 30px;
   }
 
-  .quick-order-text {
-    max-width: 560px;
+  .quick-text {
+    max-width: 600px;
   }
 
   .eyebrow {
-    margin: 0 0 7px;
+    margin-bottom: 7px;
     color: var(--brand-orange);
     font-size: 13px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
+    letter-spacing: .6px;
   }
 
-  .quick-order h2 {
+  .quick-text h2 {
     margin: 0 0 8px;
-    font-size: 25px;
     color: #0f172a;
+    font-size: 25px;
   }
 
-  .quick-order p:not(.eyebrow) {
+  .quick-text p {
     margin: 0;
     color: #475569;
     line-height: 1.6;
   }
 
-  .quick-order-actions {
+  .quick-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 10px;
+    gap: 9px;
   }
 
   .quick-btn {
@@ -495,48 +854,58 @@ const viberUrl = "viber://chat?number=%2B375333515926";
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    padding: 10px 16px;
+    padding: 10px 15px;
     border-radius: 10px;
+    color: #fff;
     text-decoration: none;
     font-size: 14px;
     font-weight: 800;
-    transition:
-      transform 0.2s ease,
-      opacity 0.2s ease;
+    transition: transform .2s ease;
   }
 
   .quick-btn:hover {
     transform: translateY(-2px);
-    opacity: 0.92;
   }
 
-  .quick-btn-primary {
+  .quick-btn.primary {
     background: var(--brand-orange);
-    color: #fff;
   }
 
-  .quick-btn-whatsapp {
+  .quick-btn.whatsapp {
     background: #25d366;
-    color: #fff;
   }
 
-  .quick-btn-telegram {
+  .quick-btn.telegram {
     background: #229ed9;
-    color: #fff;
   }
 
-  .quick-btn-viber {
+  .quick-btn.viber {
     background: #7360f2;
-    color: #fff;
   }
 
-  /* =========================
-     SERVICES
-     ========================= */
 
-  .services {
+  /* =========================================
+     UNIVERSAL SECTIONS
+     ========================================= */
+
+  .section {
     padding: 65px 0;
+  }
+
+  .services,
+  .prices,
+  .airport {
     background: #fff;
+  }
+
+  .features,
+  .how-order {
+    background: var(--bg-light);
+  }
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 40px;
   }
 
   .section-intro {
@@ -547,6 +916,11 @@ const viberUrl = "viber://chat?number=%2B375333515926";
     font-size: 16px;
     line-height: 1.7;
   }
+
+
+  /* =========================================
+     SERVICES
+     ========================================= */
 
   .service-grid {
     display: grid;
@@ -561,21 +935,20 @@ const viberUrl = "viber://chat?number=%2B375333515926";
     border: 1px solid #e2e8f0;
     border-radius: 16px;
     text-decoration: none;
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 4px 18px rgba(15,23,42,.04);
     transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease,
-      border-color 0.2s ease;
+      transform .2s ease,
+      box-shadow .2s ease,
+      border-color .2s ease;
   }
 
   .service-card:hover {
     transform: translateY(-3px);
     border-color: var(--brand-orange);
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10px 25px rgba(15,23,42,.08);
   }
 
   .service-icon {
-    display: block;
     margin-bottom: 12px;
     font-size: 30px;
   }
@@ -589,24 +962,20 @@ const viberUrl = "viber://chat?number=%2B375333515926";
   .service-card p {
     margin: 0 0 16px;
     color: #475569;
-    line-height: 1.65;
     font-size: 15px;
+    line-height: 1.65;
   }
 
-  .service-link {
+  .service-card span {
     color: var(--brand-orange);
     font-size: 14px;
     font-weight: 800;
   }
 
-  /* =========================
-     FEATURES
-     ========================= */
 
-  .features {
-    padding: 65px 0;
-    background: var(--bg-light);
-  }
+  /* =========================================
+     FEATURES
+     ========================================= */
 
   .feature-grid {
     display: grid;
@@ -619,7 +988,7 @@ const viberUrl = "viber://chat?number=%2B375333515926";
     background: #fff;
     border-radius: 15px;
     border-bottom: 4px solid var(--brand-orange);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
   }
 
   .feature-icon {
@@ -640,39 +1009,34 @@ const viberUrl = "viber://chat?number=%2B375333515926";
     line-height: 1.65;
   }
 
-  /* =========================
+
+  /* =========================================
      PRICES
-     ========================= */
+     ========================================= */
 
-  .prices {
-    padding: 65px 0;
-    background: #fff;
-  }
-
-  .table-responsive {
+  .price-table-wrapper {
     overflow-x: auto;
-    background: var(--bg-light);
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,.05);
   }
 
   .price-table {
     width: 100%;
-    border-collapse: collapse;
-    text-align: left;
     min-width: 620px;
+    border-collapse: collapse;
+    background: #fff;
   }
 
   .price-table th,
   .price-table td {
     padding: 16px 20px;
     border-bottom: 1px solid #e2e8f0;
-    vertical-align: middle;
+    text-align: left;
   }
 
   .price-table th {
     background: var(--bg-brand-dark);
-    color: var(--text-light);
+    color: #fff;
     font-weight: 700;
   }
 
@@ -681,54 +1045,46 @@ const viberUrl = "viber://chat?number=%2B375333515926";
   }
 
   .price-table td:nth-child(2) {
-    font-weight: 700;
     color: #0f172a;
+    font-weight: 800;
     white-space: nowrap;
   }
 
   .price-table td:last-child {
+    width: 70px;
     text-align: center;
-    width: 60px;
   }
 
-  .route-call-btn {
+  .call-small {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
     background: var(--brand-orange);
     color: #fff;
     text-decoration: none;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    font-size: 14px;
-    transition:
-      transform 0.2s,
-      background-color 0.2s;
+    transition: transform .2s ease;
   }
 
-  .route-call-btn:hover {
+  .call-small:hover {
     transform: scale(1.08);
-    background: var(--brand-orange-hover, #e06b2b);
   }
 
   .price-note {
     max-width: 800px;
     margin: 15px auto 0;
     text-align: center;
-    font-size: 14px;
     color: #64748b;
+    font-size: 14px;
     line-height: 1.6;
   }
 
-  /* =========================
-     HOW TO ORDER
-     ========================= */
 
-  .how-to-order {
-    padding: 65px 0;
-    background: var(--bg-light);
-  }
+  /* =========================================
+     STEPS
+     ========================================= */
 
   .steps-grid {
     display: grid;
@@ -736,12 +1092,11 @@ const viberUrl = "viber://chat?number=%2B375333515926";
     gap: 20px;
   }
 
-  .step-card {
-    position: relative;
+  .step {
     padding: 25px;
     background: #fff;
     border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
   }
 
   .step-number {
@@ -757,31 +1112,27 @@ const viberUrl = "viber://chat?number=%2B375333515926";
     font-weight: 800;
   }
 
-  .step-card h3 {
+  .step h3 {
     margin: 0 0 10px;
     color: #0f172a;
     font-size: 17px;
   }
 
-  .step-card p {
+  .step p {
     margin: 0;
     color: #475569;
     font-size: 14px;
     line-height: 1.6;
   }
 
-  /* =========================
-     AIRPORT
-     ========================= */
 
-  .airport {
-    padding: 65px 0;
-    background: #fff;
-  }
+  /* =========================================
+     AIRPORT
+     ========================================= */
 
   .airport-box {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr 250px;
     align-items: center;
     gap: 40px;
     padding: 38px;
@@ -796,9 +1147,9 @@ const viberUrl = "viber://chat?number=%2B375333515926";
     line-height: 1.25;
   }
 
-  .airport-box p:not(.eyebrow) {
-    max-width: 760px;
+  .airport-box p {
     margin: 0 0 18px;
+    max-width: 760px;
     color: #cbd5e1;
     line-height: 1.7;
   }
@@ -811,17 +1162,14 @@ const viberUrl = "viber://chat?number=%2B375333515926";
   }
 
   .airport-actions {
-    min-width: 230px;
     text-align: center;
   }
 
-  .airport-btn {
-    display: block;
+  .airport-actions .btn {
     width: 100%;
-    box-sizing: border-box;
   }
 
-  .secondary-link {
+  .airport-link {
     display: inline-block;
     margin-top: 16px;
     color: #fff;
@@ -830,20 +1178,21 @@ const viberUrl = "viber://chat?number=%2B375333515926";
     font-weight: 700;
   }
 
-  .secondary-link:hover {
+  .airport-link:hover {
     color: var(--brand-orange);
   }
 
-  /* =========================
+
+  /* =========================================
      TRUST
-     ========================= */
+     ========================================= */
 
   .trust {
     padding: 40px 0;
     background: #fff7f2;
   }
 
-  .trust-content {
+  .trust-inner {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -852,7 +1201,7 @@ const viberUrl = "viber://chat?number=%2B375333515926";
     margin: 0 auto;
   }
 
-  .trust-icon {
+  .trust-check {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -875,37 +1224,37 @@ const viberUrl = "viber://chat?number=%2B375333515926";
   .trust p {
     margin: 0;
     color: #475569;
-    line-height: 1.6;
   }
 
-  .trust-details {
-    margin-top: 7px !important;
-    font-size: 13px;
-    color: #64748b !important;
+  .trust small {
+    display: block;
+    margin-top: 7px;
+    color: #64748b;
   }
 
-  /* =========================
+
+  /* =========================================
      FINAL CTA
-     ========================= */
+     ========================================= */
 
   .final-cta {
     padding: 70px 0;
     background: var(--bg-light);
   }
 
-  .final-cta-inner {
+  .final-content {
     max-width: 760px;
     margin: 0 auto;
     text-align: center;
   }
 
-  .final-cta h2 {
+  .final-content h2 {
     margin: 0 0 14px;
     color: #0f172a;
     font-size: 32px;
   }
 
-  .final-cta p:not(.eyebrow) {
+  .final-content p {
     margin: 0 auto 25px;
     color: #475569;
     line-height: 1.7;
@@ -918,58 +1267,71 @@ const viberUrl = "viber://chat?number=%2B375333515926";
     gap: 12px;
   }
 
-  .btn-secondary {
-    background: var(--bg-brand-dark);
-    color: #fff;
-    box-shadow: 0 4px 15px rgba(27, 30, 54, 0.18);
-  }
 
-  .btn-secondary:hover {
-    background: #252945;
-  }
-
-  /* =========================
+  /* =========================================
      MOBILE
-     ========================= */
+     ========================================= */
 
   @media (max-width: 1000px) {
+
     .feature-grid,
     .steps-grid {
       grid-template-columns: repeat(2, 1fr);
     }
+
   }
 
+
   @media (max-width: 800px) {
-    .quick-order-inner,
-    .airport-box {
-      grid-template-columns: 1fr;
+
+    .quick-order-inner {
       flex-direction: column;
+      align-items: flex-start;
     }
 
-    .quick-order-actions {
+    .quick-actions {
       justify-content: flex-start;
-    }
-
-    .airport-actions {
-      width: 100%;
-      min-width: 0;
     }
 
     .service-grid {
       grid-template-columns: 1fr;
     }
+
+    .airport-box {
+      grid-template-columns: 1fr;
+    }
+
+    .airport-actions {
+      width: 100%;
+    }
+
   }
 
+
   @media (max-width: 600px) {
-    .quick-order {
-      padding: 25px 0;
+
+    .hero {
+      min-height: 520px;
     }
 
-    .quick-order h2 {
-      font-size: 22px;
+    .hero-content {
+      padding-top: 65px;
+      padding-bottom: 65px;
     }
 
-    .quick-order-actions {
+    .hero h1 {
+      font-size: 31px;
+    }
+
+    .hero p {
+      font-size: 16px;
+    }
+
+    .section {
+      padding: 50px 0;
+    }
+
+    .quick-actions {
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -977,27 +1339,11 @@ const viberUrl = "viber://chat?number=%2B375333515926";
 
     .quick-btn {
       width: 100%;
-      box-sizing: border-box;
-    }
-
-    .services,
-    .features,
-    .prices,
-    .how-to-order,
-    .airport,
-    .final-cta {
-      padding: 50px 0;
     }
 
     .feature-grid,
     .steps-grid {
       grid-template-columns: 1fr;
-    }
-
-    .service-card,
-    .feature-card,
-    .step-card {
-      padding: 22px;
     }
 
     .airport-box {
@@ -1008,15 +1354,11 @@ const viberUrl = "viber://chat?number=%2B375333515926";
       font-size: 25px;
     }
 
-    .trust-content {
+    .trust-inner {
       align-items: flex-start;
     }
 
-    .trust h2 {
-      font-size: 19px;
-    }
-
-    .final-cta h2 {
+    .final-content h2 {
       font-size: 27px;
     }
 
@@ -1026,7 +1368,8 @@ const viberUrl = "viber://chat?number=%2B375333515926";
 
     .final-actions .btn {
       width: 100%;
-      box-sizing: border-box;
     }
+
   }
+
 </style>

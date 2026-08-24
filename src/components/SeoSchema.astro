@@ -1,104 +1,51 @@
 ---
-// src/components/SeoSchema.astro
-
 const siteUrl = "https://narochtaxi.by";
-const phone = "+375333515926";
 
-const schemaData = {
+const phonePrimary = "+375333515926";
+const phoneSecondary = "+375447490690";
+---
+
+<script type="application/ld+json" set:html={JSON.stringify({
 	"@context": "https://schema.org",
 	"@graph": [
 		{
-			"@type": "TaxiService",
-			"@id": `${siteUrl}/#taxi-service`,
+			"@type": "LocalBusiness",
+			"@id": `${siteUrl}/#business`,
 			"name": "Такси Нарочь",
 			"url": siteUrl,
+			"telephone": phonePrimary,
+			"alternateName": "Нарочь Такси",
 			"description":
-				"Пассажирское такси и междугородний трансфер из к.п. Нарочь в Минск, Национальный аэропорт, на ж/д вокзал и другие города Беларуси.",
-			"telephone": phone,
+				"Такси в Нарочи и трансферы из Нарочи в Минск, Национальный аэропорт Минск, санатории и другие города Беларуси.",
 			"image": `${siteUrl}/sunset.webp`,
-			"priceRange": "10-220 BYN",
-
+			"priceRange": "$$",
+			"currenciesAccepted": "BYN",
+			"paymentAccepted": "Cash, Credit Card",
 			"areaServed": [
 				{
-					"@type": "Place",
+					"@type": "City",
 					"name": "Нарочь"
 				},
 				{
-					"@type": "Place",
-					"name": "Мядельский район"
+					"@type": "City",
+					"name": "Мядель"
 				},
 				{
 					"@type": "City",
 					"name": "Минск"
-				},
-				{
-					"@type": "Airport",
-					"name": "Национальный аэропорт Минск"
 				}
 			],
-
-			"serviceType": [
-				"Такси в Нарочи",
-				"Такси Нарочь — Минск",
-				"Трансфер Нарочь — Минск",
-				"Трансфер в Национальный аэропорт Минск",
-				"Трансфер на ж/д вокзал Минска",
-				"Междугороднее такси из Нарочи"
-			],
-
-			"hasOfferCatalog": {
-				"@type": "OfferCatalog",
-				"name": "Направления и услуги такси",
-				"itemListElement": [
-					{
-						"@type": "Offer",
-						"itemOffered": {
-							"@type": "Service",
-							"name": "Такси по Нарочи"
-						},
-						"price": "10",
-						"priceCurrency": "BYN"
-					},
-					{
-						"@type": "Offer",
-						"itemOffered": {
-							"@type": "Service",
-							"name": "Такси Нарочь — Мядель"
-						},
-						"price": "25",
-						"priceCurrency": "BYN"
-					},
-					{
-						"@type": "Offer",
-						"itemOffered": {
-							"@type": "Service",
-							"name": "Такси Нарочь — Минск"
-						},
-						"price": "220",
-						"priceCurrency": "BYN"
-					},
-					{
-						"@type": "Offer",
-						"itemOffered": {
-							"@type": "Service",
-							"name": "Такси Нарочь — Национальный аэропорт Минск"
-						},
-						"price": "220",
-						"priceCurrency": "BYN"
-					},
-					{
-						"@type": "Offer",
-						"itemOffered": {
-							"@type": "Service",
-							"name": "Такси Нарочь — Поставы"
-						},
-						"price": "50",
-						"priceCurrency": "BYN"
-					}
-				]
-			}
+			"address": {
+				"@type": "PostalAddress",
+				"addressLocality": "Нарочь",
+				"addressRegion": "Минская область",
+				"addressCountry": "BY"
+			},
+			"sameAs": [
+				"https://t.me/arturkurashas",
+				"https://instagram.com/taxinaroch7041"
+			]
 		},
-
 		{
 			"@type": "WebSite",
 			"@id": `${siteUrl}/#website`,
@@ -106,14 +53,8 @@ const schemaData = {
 			"name": "Такси Нарочь",
 			"inLanguage": "ru-BY",
 			"publisher": {
-				"@id": `${siteUrl}/#taxi-service`
+				"@id": `${siteUrl}/#business`
 			}
 		}
 	]
-};
----
-
-<script
-	type="application/ld+json"
-	set:html={JSON.stringify(schemaData)}
-></script>
+})} />

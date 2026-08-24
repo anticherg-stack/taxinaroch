@@ -39,10 +39,6 @@ const phoneSecondary = "375447490690";
 			content="width=device-width, initial-scale=1.0"
 		/>
 
-		<!-- =====================================================
-		     ОСНОВНЫЕ SEO META
-		     ===================================================== -->
-
 		<title>{title}</title>
 
 		<meta
@@ -70,20 +66,14 @@ const phoneSecondary = "375447490690";
 			content="#1b1e36"
 		/>
 
-		<!-- =====================================================
-		     OPEN GRAPH
-		     ===================================================== -->
-
+		<!-- Open Graph -->
 		<OpenGraph
 			title={title}
 			description={description}
 			canonicalURL={canonicalURL}
 		/>
 
-		<!-- =====================================================
-		     FAVICON
-		     ===================================================== -->
-
+		<!-- Favicon -->
 		<link
 			rel="icon"
 			type="image/x-icon"
@@ -115,10 +105,7 @@ const phoneSecondary = "375447490690";
 			href="/site.webmanifest"
 		/>
 
-		<!-- =====================================================
-		     PRELOAD ГЛАВНОГО ИЗОБРАЖЕНИЯ
-		     ===================================================== -->
-
+		<!-- Главная картинка -->
 		<link
 			rel="preload"
 			as="image"
@@ -127,10 +114,7 @@ const phoneSecondary = "375447490690";
 			fetchpriority="high"
 		/>
 
-		<!-- =====================================================
-		     ШРИФТ
-		     ===================================================== -->
-
+		<!-- Шрифт -->
 		<link
 			rel="preconnect"
 			href="https://fonts.googleapis.com"
@@ -143,34 +127,12 @@ const phoneSecondary = "375447490690";
 		/>
 
 		<link
-			rel="dns-prefetch"
-			href="https://fonts.googleapis.com"
-		/>
-
-		<link
-			rel="dns-prefetch"
-			href="https://fonts.gstatic.com"
-		/>
-
-		<link
 			rel="stylesheet"
 			href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"
-			media="print"
-			onload="this.media='all'"
 		/>
 
-		<noscript>
-			<link
-				rel="stylesheet"
-				href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"
-			/>
-		</noscript>
-
-		<!-- =====================================================
-		     YANDEX METRIKA
-		     ===================================================== -->
-
-		<script type="text/javascript">
+		<!-- Yandex Metrika -->
+		<script is:inline>
 			(function (m, e, t, r, i, k, a) {
 				m[i] =
 					m[i] ||
@@ -230,10 +192,6 @@ const phoneSecondary = "375447490690";
 
 	<body>
 
-		<!-- =====================================================
-		     HEADER
-		     ===================================================== -->
-
 		<header class="header">
 			<div class="container header-wrap">
 
@@ -252,16 +210,13 @@ const phoneSecondary = "375447490690";
 					/>
 				</a>
 
-
 				<nav
 					class="nav"
 					aria-label="Основная навигация"
 				>
 
 					{currentPath !== "/" && (
-						<a href="/">
-							Главная
-						</a>
+						<a href="/">Главная</a>
 					)}
 
 					{currentPath !== "/taxi-naroch-minsk" && (
@@ -284,7 +239,6 @@ const phoneSecondary = "375447490690";
 
 				</nav>
 
-
 				<div class="contacts-block">
 
 					<div class="header-socials">
@@ -300,7 +254,6 @@ const phoneSecondary = "375447490690";
 							<TelegramIcon />
 						</a>
 
-
 						<a
 							href={whatsappUrl}
 							target="_blank"
@@ -312,7 +265,6 @@ const phoneSecondary = "375447490690";
 							<WhatsAppIcon />
 						</a>
 
-
 						<a
 							href={viberUrl}
 							class="social-icon"
@@ -321,7 +273,6 @@ const phoneSecondary = "375447490690";
 						>
 							<ViberIcon />
 						</a>
-
 
 						<a
 							href={instagramUrl}
@@ -335,7 +286,6 @@ const phoneSecondary = "375447490690";
 						</a>
 
 					</div>
-
 
 					<div class="header-phones">
 
@@ -360,22 +310,11 @@ const phoneSecondary = "375447490690";
 			</div>
 		</header>
 
-
-		<!-- =====================================================
-		     MAIN CONTENT
-		     ===================================================== -->
-
 		<main>
 			<slot />
 		</main>
 
-
-		<!-- =====================================================
-		     FOOTER
-		     ===================================================== -->
-
 		<footer class="footer">
-
 			<div class="container footer-wrap">
 
 				<p>
@@ -401,557 +340,465 @@ const phoneSecondary = "375447490690";
 				</p>
 
 			</div>
-
 		</footer>
 
 	</body>
 </html>
 
-
 <style is:global>
 
-	/* =========================================================
-	   VARIABLES
-	   ========================================================= */
+:root {
+	--bg-brand-dark: #1b1e36;
+	--brand-orange: #ff843d;
+	--brand-orange-hover: #e06b2b;
 
-	:root {
-		--bg-brand-dark: #1b1e36;
-		--brand-orange: #ff843d;
-		--brand-orange-hover: #e06b2b;
+	--text-dark: #1e293b;
+	--text-light: #f8fafc;
 
-		--text-dark: #1e293b;
-		--text-light: #f8fafc;
+	--bg-light: #f4f6fa;
+}
 
-		--bg-light: #f4f6fa;
-	}
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
 
+html {
+	scroll-behavior: smooth;
+}
 
-	/* =========================================================
-	   RESET
-	   ========================================================= */
+body {
+	overflow-x: hidden;
 
-	* {
-		box-sizing: border-box;
-		margin: 0;
-		padding: 0;
-	}
+	font-family:
+		"Manrope",
+		Arial,
+		sans-serif;
 
+	background: #ffffff;
+	color: var(--text-dark);
 
-	html {
-		scroll-behavior: smooth;
-	}
+	line-height: 1.5;
 
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
 
-	body {
-		overflow-x: hidden;
+img {
+	max-width: 100%;
+}
 
-		font-family:
-			"Manrope",
-			Arial,
-			sans-serif;
+button,
+input,
+textarea,
+select {
+	font: inherit;
+}
 
-		background: #ffffff;
-		color: var(--text-dark);
+.container {
+	width: 100%;
+	max-width: 1200px;
 
-		line-height: 1.5;
+	margin: 0 auto;
 
-		-webkit-font-smoothing: antialiased;
-		text-rendering: optimizeLegibility;
-	}
+	padding-left: 20px;
+	padding-right: 20px;
+}
 
+/* HEADER */
 
-	img {
-		max-width: 100%;
-	}
+.header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
 
+	background: var(--bg-brand-dark);
+	color: var(--text-light);
 
-	button,
-	input,
-	textarea,
-	select {
-		font: inherit;
-	}
+	padding: 12px 0;
 
+	box-shadow:
+		0 4px 15px rgba(0, 0, 0, 0.15);
+}
 
-	.container {
-		width: 100%;
-		max-width: 1200px;
+.header-wrap {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
 
-		margin: 0 auto;
+	gap: 20px;
+}
 
-		padding-left: 20px;
-		padding-right: 20px;
-	}
+.logo-block {
+	display: inline-flex;
+	align-items: center;
 
+	flex-shrink: 0;
 
-	/* =========================================================
-	   HEADER
-	   ========================================================= */
+	text-decoration: none;
+}
 
-	.header {
-		position: sticky;
-		top: 0;
-		z-index: 100;
+.logo-img {
+	display: block;
+	width: 190px;
+	height: auto;
+}
 
-		background: var(--bg-brand-dark);
-		color: var(--text-light);
+/* NAV */
 
-		padding: 12px 0;
+.nav {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 18px;
+}
 
-		box-shadow:
-			0 4px 15px rgba(0, 0, 0, 0.15);
-	}
+.nav a {
+	color: var(--text-light);
 
+	text-decoration: none;
+
+	font-size: 14px;
+	font-weight: 700;
+
+	transition: color 0.2s ease;
+}
+
+.nav a:hover {
+	color: var(--brand-orange);
+}
+
+/* CONTACTS */
+
+.contacts-block {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	flex-shrink: 0;
+}
+
+.header-socials {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+}
+
+.social-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 36px;
+	height: 36px;
+
+	border-radius: 50%;
+
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+
+	color: #e2e8f0;
+
+	text-decoration: none;
+
+	transition:
+		transform 0.2s ease,
+		background-color 0.2s ease,
+		border-color 0.2s ease;
+}
+
+.social-icon svg {
+	width: 20px;
+	height: 20px;
+}
+
+.social-icon:hover {
+	transform: translateY(-2px);
+
+	background: var(--brand-orange);
+	border-color: var(--brand-orange);
+
+	color: #ffffff;
+}
+
+.header-phones {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.phone {
+	color: var(--text-light);
+
+	text-decoration: none;
+
+	font-size: 14px;
+	font-weight: 700;
+
+	white-space: nowrap;
+
+	transition: color 0.2s ease;
+}
+
+.phone:hover {
+	color: var(--brand-orange);
+}
+
+/* BUTTONS */
+
+.btn {
+	display: inline-block;
+
+	padding: 16px 35px;
+
+	border-radius: 12px;
+
+	font-size: 17px;
+	font-weight: 700;
+
+	text-decoration: none;
+
+	transition:
+		transform 0.2s ease,
+		background-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.btn:hover {
+	transform: translateY(-2px);
+}
+
+.btn-call {
+	background: var(--brand-orange);
+	color: #ffffff;
+
+	box-shadow:
+		0 4px 15px rgba(255, 132, 61, 0.3);
+}
+
+.btn-call:hover {
+	background: var(--brand-orange-hover);
+}
+
+/* SECTION TITLES */
+
+.section-title {
+	text-align: center;
+
+	font-size: 26px;
+	font-weight: 800;
+
+	line-height: 1.25;
+
+	margin-bottom: 40px;
+
+	color: #0f172a;
+
+	letter-spacing: 0.3px;
+}
+
+.section-title::after {
+	content: "";
+
+	display: block;
+
+	width: 50px;
+	height: 3px;
+
+	margin: 10px auto 0;
+
+	background: var(--brand-orange);
+
+	border-radius: 2px;
+}
+
+/* GRID */
+
+.site-grid {
+	display: grid;
+
+	grid-template-columns:
+		repeat(
+			auto-fit,
+			minmax(260px, 1fr)
+		);
+
+	gap: 25px;
+}
+
+.site-card {
+	padding: 25px;
+
+	background: #ffffff;
+
+	border-radius: 16px;
+
+	box-shadow:
+		0 4px 15px rgba(0, 0, 0, 0.05);
+
+	border-bottom:
+		4px solid var(--bg-brand-dark);
+
+	transition:
+		transform 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.site-card:hover {
+	transform: translateY(-3px);
+
+	box-shadow:
+		0 8px 20px rgba(0, 0, 0, 0.07);
+}
+
+.site-card h3,
+.site-card h4 {
+	margin-bottom: 12px;
+
+	font-size: 18px;
+	font-weight: 700;
+
+	line-height: 1.35;
+
+	color: #0f172a;
+}
+
+.site-card p {
+	color: #475569;
+
+	font-size: 14px;
+
+	line-height: 1.65;
+}
+
+/* FOOTER */
+
+.footer {
+	padding: 35px 0;
+
+	background: var(--bg-brand-dark);
+
+	color: #94a3b8;
+
+	font-size: 14px;
+
+	text-align: center;
+
+	border-top:
+		2px solid rgba(255, 132, 61, 0.2);
+}
+
+.footer-wrap {
+	display: flex;
+	flex-direction: column;
+
+	gap: 10px;
+}
+
+.footer .legal {
+	color: #ffffff;
+	font-weight: 600;
+}
+
+.footer-social-text {
+	color: #94a3b8;
+}
+
+.footer-insta-link {
+	color: var(--brand-orange);
+
+	font-weight: 700;
+
+	text-decoration: none;
+}
+
+.footer-insta-link:hover {
+	color: #ffffff;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
 
 	.header-wrap {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-
-		gap: 20px;
+		flex-wrap: wrap;
+		justify-content: center;
 	}
-
 
 	.logo-block {
-		display: inline-flex;
-		align-items: center;
-
-		flex-shrink: 0;
-
-		text-decoration: none;
+		width: 100%;
+		justify-content: center;
 	}
-
-
-	.logo-img {
-		display: block;
-
-		width: 190px;
-		height: auto;
-	}
-
-
-	/* =========================================================
-	   NAVIGATION
-	   ========================================================= */
 
 	.nav {
-		display: flex;
-		align-items: center;
-		flex-wrap: wrap;
+		justify-content: center;
+	}
 
+	.contacts-block {
+		justify-content: center;
+	}
+
+}
+
+@media (max-width: 600px) {
+
+	.container {
+		padding-left: 15px;
+		padding-right: 15px;
+	}
+
+	.header {
+		position: relative;
+		padding: 10px 0;
+	}
+
+	.logo-img {
+		width: 160px;
+	}
+
+	.nav {
+		width: 100%;
+
+		gap: 8px 14px;
+
+		justify-content: center;
+	}
+
+	.nav a {
+		font-size: 13px;
+	}
+
+	.contacts-block {
+		width: 100%;
+
+		flex-direction: column;
+
+		gap: 8px;
+	}
+
+	.header-phones {
+		align-items: center;
+	}
+
+	.phone {
+		font-size: 14px;
+	}
+
+	.section-title {
+		font-size: 23px;
+		margin-bottom: 30px;
+	}
+
+	.site-grid {
+		grid-template-columns: 1fr;
 		gap: 18px;
 	}
 
-
-	.nav a {
-		color: var(--text-light);
-
-		text-decoration: none;
-
-		font-size: 14px;
-		font-weight: 700;
-
-		transition: color 0.2s ease;
-	}
-
-
-	.nav a:hover {
-		color: var(--brand-orange);
-	}
-
-
-	/* =========================================================
-	   CONTACTS
-	   ========================================================= */
-
-	.contacts-block {
-		display: flex;
-		align-items: center;
-
-		gap: 14px;
-
-		flex-shrink: 0;
-	}
-
-
-	.header-socials {
-		display: flex;
-		align-items: center;
-
-		gap: 7px;
-	}
-
-
-	.social-icon {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-
-		width: 36px;
-		height: 36px;
-
-		border-radius: 50%;
-
-		background: rgba(255, 255, 255, 0.06);
-		border: 1px solid rgba(255, 255, 255, 0.14);
-
-		color: #e2e8f0;
-
-		text-decoration: none;
-
-		transition:
-			transform 0.2s ease,
-			background-color 0.2s ease,
-			border-color 0.2s ease;
-	}
-
-
-	.social-icon svg {
-		width: 20px;
-		height: 20px;
-	}
-
-
-	.social-icon:hover {
-		transform: translateY(-2px);
-
-		background: var(--brand-orange);
-		border-color: var(--brand-orange);
-
-		color: #ffffff;
-	}
-
-
-	.header-phones {
-		display: flex;
-		flex-direction: column;
-
-		gap: 2px;
-	}
-
-
-	.phone {
-		color: var(--text-light);
-
-		text-decoration: none;
-
-		font-size: 14px;
-		font-weight: 700;
-
-		white-space: nowrap;
-
-		transition: color 0.2s ease;
-	}
-
-
-	.phone:hover {
-		color: var(--brand-orange);
-	}
-
-
-	/* =========================================================
-	   BUTTONS
-	   ========================================================= */
-
 	.btn {
-		display: inline-block;
-
-		padding: 16px 35px;
-
-		border-radius: 12px;
-
-		font-size: 17px;
-		font-weight: 700;
-
-		text-decoration: none;
-
-		transition:
-			transform 0.2s ease,
-			background-color 0.2s ease,
-			box-shadow 0.2s ease;
+		padding: 14px 24px;
+		font-size: 16px;
 	}
 
-
-	.btn:hover {
-		transform: translateY(-2px);
-	}
-
-
-	.btn-call {
-		background: var(--brand-orange);
-		color: #ffffff;
-
-		box-shadow:
-			0 4px 15px rgba(255, 132, 61, 0.3);
-	}
-
-
-	.btn-call:hover {
-		background: var(--brand-orange-hover);
-	}
-
-
-	/* =========================================================
-	   SECTION TITLES
-	   ========================================================= */
-
-	.section-title {
-		text-align: center;
-
-		font-size: 26px;
-		font-weight: 800;
-
-		line-height: 1.25;
-
-		margin-bottom: 40px;
-
-		color: #0f172a;
-
-		letter-spacing: 0.3px;
-	}
-
-
-	.section-title::after {
-		content: "";
-
-		display: block;
-
-		width: 50px;
-		height: 3px;
-
-		margin: 10px auto 0;
-
-		background: var(--brand-orange);
-
-		border-radius: 2px;
-	}
-
-
-	/* =========================================================
-	   UNIVERSAL GRID
-	   ========================================================= */
-
-	.site-grid {
-		display: grid;
-
-		grid-template-columns:
-			repeat(
-				auto-fit,
-				minmax(260px, 1fr)
-			);
-
-		gap: 25px;
-	}
-
-
-	.site-card {
-		padding: 25px;
-
-		background: #ffffff;
-
-		border-radius: 16px;
-
-		box-shadow:
-			0 4px 15px rgba(0, 0, 0, 0.05);
-
-		border-bottom:
-			4px solid var(--bg-brand-dark);
-
-		transition:
-			transform 0.2s ease,
-			box-shadow 0.2s ease;
-	}
-
-
-	.site-card:hover {
-		transform: translateY(-3px);
-
-		box-shadow:
-			0 8px 20px rgba(0, 0, 0, 0.07);
-	}
-
-
-	.site-card h3,
-	.site-card h4 {
-		margin-bottom: 12px;
-
-		font-size: 18px;
-		font-weight: 700;
-
-		line-height: 1.35;
-
-		color: #0f172a;
-	}
-
-
-	.site-card p {
-		color: #475569;
-
-		font-size: 14px;
-
-		line-height: 1.65;
-	}
-
-
-	/* =========================================================
-	   FOOTER
-	   ========================================================= */
-
-	.footer {
-		margin-top: 0;
-
-		padding: 35px 0;
-
-		background: var(--bg-brand-dark);
-
-		color: #94a3b8;
-
-		font-size: 14px;
-
-		text-align: center;
-
-		border-top:
-			2px solid rgba(255, 132, 61, 0.2);
-	}
-
-
-	.footer-wrap {
-		display: flex;
-		flex-direction: column;
-
-		gap: 10px;
-	}
-
-
-	.footer .legal {
-		color: #ffffff;
-
-		font-weight: 600;
-	}
-
-
-	.footer-social-text {
-		color: #94a3b8;
-	}
-
-
-	.footer-insta-link {
-		color: var(--brand-orange);
-
-		font-weight: 700;
-
-		text-decoration: none;
-	}
-
-
-	.footer-insta-link:hover {
-		color: #ffffff;
-	}
-
-
-	/* =========================================================
-	   MOBILE
-	   ========================================================= */
-
-	@media (max-width: 900px) {
-
-		.header-wrap {
-			flex-wrap: wrap;
-			justify-content: center;
-		}
-
-
-		.logo-block {
-			width: 100%;
-			justify-content: center;
-		}
-
-
-		.nav {
-			justify-content: center;
-		}
-
-
-		.contacts-block {
-			justify-content: center;
-		}
-
-	}
-
-
-	@media (max-width: 600px) {
-
-		.container {
-			padding-left: 15px;
-			padding-right: 15px;
-		}
-
-
-		.header {
-			position: relative;
-
-			padding: 10px 0;
-		}
-
-
-		.logo-img {
-			width: 160px;
-		}
-
-
-		.nav {
-			width: 100%;
-
-			gap: 8px 14px;
-
-			justify-content: center;
-		}
-
-
-		.nav a {
-			font-size: 13px;
-		}
-
-
-		.contacts-block {
-			width: 100%;
-
-			flex-direction: column;
-
-			gap: 8px;
-		}
-
-
-		.header-phones {
-			align-items: center;
-		}
-
-
-		.phone {
-			font-size: 14px;
-		}
-
-
-		.section-title {
-			font-size: 23px;
-
-			margin-bottom: 30px;
-		}
-
-
-		.site-grid {
-			grid-template-columns: 1fr;
-
-			gap: 18px;
-		}
-
-
-		.btn {
-			padding: 14px 24px;
-
-			font-size: 16px;
-		}
-
-	}
+}
 
 </style>

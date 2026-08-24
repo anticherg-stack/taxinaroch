@@ -4,85 +4,766 @@ import Hero from '../components/Hero.astro';
 import RouteCard from '../components/RouteCard.astro';
 import Faq from '../components/Faq.astro';
 import { sanRoutes, excursionRoutes } from '../data/sanRoutes';
+
+const phoneDigits = "375333515926";
+const telegramUrl = "https://t.me/arturkurashas";
+const whatsappUrl = "https://wa.me/375333515926";
+const viberUrl = "viber://chat?number=%2B375333515926";
 ---
 
-<Layout 
-	title="Такси Минск — санаторий Нарочь, Сосны | Номер телефона для заказа"
-	description="Официальное такси из Минска (ЖД вокзал Минск-Пассажирский) в санаторий Сосны и другие здравницы к.п. Нарочь. Круглосуточный телефон для заказа поездок и трансфера по фиксированной цене, чеки."
+<Layout
+	title="Такси в санатории Нарочи | Трансфер Минск — Нарочь"
+	description="Такси из Минска в санатории Нарочи и обратно. Трансфер от ЖД вокзала Минска, аэропорта и любого адреса. Поездки в санатории Нарочанка, Спутник, Сосны и другие здравницы. Заказ заранее."
 >
 
-	<Hero 
-		badge="Санатории и туристические маршруты"
-		title="Такси Нарочь — <span>Трансфер в санатории</span>"
-		description="Бережная доставка отдыхающих прямо к жилым корпусам здравниц, а также комфортные междугородние поездки к популярным туристическим местам Беларуси."
+	<Hero
+		badge="Такси в санатории Нарочи"
+		title="Такси Нарочь — <span>санатории</span>"
+		description="Трансфер из Минска и обратно в санатории курортной зоны Нарочи. Заберём вас с указанного адреса и доставим непосредственно к нужному санаторию."
 	/>
 
+
+	<!-- Основное предложение -->
 	<section class="sanatii-section">
 		<div class="container">
-			<h2 class="section-title">Трансфер между санаториями и к.п. Нарочь</h2>
-			<p class="section-subtitle">Цены фиксированные и актуальны для поездок в обоих направлениях (туда или обратно).</p>
-			
+
+			<h2 class="section-title">
+				Такси из Минска в санатории Нарочи
+			</h2>
+
+			<p class="section-subtitle">
+				Прямой трансфер без пересадок от железнодорожного вокзала,
+				из аэропорта или с другого адреса в Минске.
+				Поездку можно заказать заранее.
+			</p>
+
+			<div class="transfer-intro">
+
+				<div class="transfer-intro-text">
+
+					<div class="route-label">
+						Прямой трансфер
+					</div>
+
+					<h3>
+						Минск → санаторий в Нарочи
+					</h3>
+
+					<p>
+						Если вы приезжаете на отдых в Нарочь, не обязательно
+						искать транспорт на месте. Можно заранее заказать
+						такси из Минска непосредственно к вашему санаторию.
+					</p>
+
+					<p>
+						Водитель заберёт вас с указанного адреса, от
+						Минск-Пассажирского или из аэропорта и доставит
+						к нужному санаторию в курортной зоне Нарочи.
+					</p>
+
+				</div>
+
+				<div class="transfer-intro-action">
+
+					<strong>
+						Нужен трансфер?
+					</strong>
+
+					<span>
+						Уточним маршрут, стоимость и время подачи.
+					</span>
+
+					<a
+						href={`tel:+${phoneDigits}`}
+						class="btn btn-call"
+						aria-label="Позвонить и заказать такси в санаторий Нарочи"
+					>
+						📞 Заказать такси
+					</a>
+
+				</div>
+
+			</div>
+
 			<div class="sanatorii-grid">
 				{sanRoutes.map((route) => (
 					<RouteCard name={route.name} price={route.price} />
 				))}
 			</div>
+
 		</div>
 	</section>
 
+
+	<!-- Обратное направление -->
+	<section class="return-transfer">
+		<div class="container">
+
+			<div class="return-transfer-card">
+
+				<div>
+
+					<div class="route-label">
+						Обратный трансфер
+					</div>
+
+					<h2>
+						Такси из санатория Нарочи в Минск
+					</h2>
+
+					<p>
+						После отдыха можно заранее заказать автомобиль
+						из санатория в Нарочи до Минска, железнодорожного
+						вокзала или аэропорта.
+					</p>
+
+					<p>
+						При заказе сообщите название санатория, дату,
+						время и конечный адрес — согласуем поездку заранее.
+					</p>
+
+				</div>
+
+				<div class="return-transfer-action">
+
+					<a
+						href={`tel:+${phoneDigits}`}
+						class="btn btn-call"
+					>
+						📞 Заказать обратный трансфер
+					</a>
+
+					<a
+						href={telegramUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="messenger-link telegram-link"
+					>
+						Telegram
+					</a>
+
+					<a
+						href={whatsappUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="messenger-link whatsapp-link"
+					>
+						WhatsApp
+					</a>
+
+					<a
+						href={viberUrl}
+						class="messenger-link viber-link"
+					>
+						Viber
+					</a>
+
+				</div>
+
+			</div>
+
+		</div>
+	</section>
+
+
+	<!-- Популярные санатории -->
+	<section class="sanatorii-list">
+		<div class="container">
+
+			<h2 class="section-title">
+				Такси в санатории Нарочанского курортного региона
+			</h2>
+
+			<p class="section-subtitle">
+				Выберите свой санаторий в списке выше или сообщите его название
+				при заказе — рассчитаем стоимость поездки.
+			</p>
+
+			<div class="sanatorii-info-grid">
+
+				<div class="site-card">
+					<h3>Из Минска</h3>
+
+					<p>
+						Можно заказать поездку от Минск-Пассажирского,
+						аэропорта или любого другого адреса в городе.
+					</p>
+				</div>
+
+				<div class="site-card">
+					<h3>Из Нарочи</h3>
+
+					<p>
+						Организуем обратную поездку из санатория в Минск
+						или к другому указанному адресу.
+					</p>
+				</div>
+
+				<div class="site-card">
+					<h3>Заказ заранее</h3>
+
+					<p>
+						Если вы знаете дату приезда или отъезда,
+						автомобиль можно заказать заранее.
+					</p>
+				</div>
+
+			</div>
+
+		</div>
+	</section>
+
+
+	<!-- Экскурсии -->
 	<section class="excursions-section">
 		<div class="container">
-			<h2 class="section-title">Поездки к достопримечательностям</h2>
-			<p class="section-subtitle">С комфортом отвезем вас на прогулку к любому туристическому объекту и доставим обратно к вашему санаторию.</p>
-			
+
+			<h2 class="section-title">
+				Поездки к достопримечательностям Нарочи
+			</h2>
+
+			<p class="section-subtitle">
+				Если во время отдыха хотите посетить интересные места
+				в окрестностях Нарочи, можно заказать отдельную поездку
+				к нужному туристическому объекту.
+			</p>
+
 			<div class="sanatorii-grid">
 				{excursionRoutes.map((route) => (
-					<RouteCard name={route.name} price={route.price} />
+					<RouteCard
+						name={route.name}
+						price={route.price}
+					/>
 				))}
 			</div>
 
 			<div class="sanatorii-alert">
-				<p><strong>Важная информация для отдыхающих:</strong> Мы предоставляем исключительно транспортные услуги (комфортная доставка к объекту и обратно). Услуги гида-экскурсовода в стоимость не входят. Время ожидания водителя на месте оговаривается и оплачивается отдельно.</p>
+				<p>
+					<strong>Важно:</strong>
+					мы предоставляем транспортные услуги.
+					Услуги гида-экскурсовода в стоимость поездки не входят.
+					Ожидание автомобиля на месте и дополнительные остановки
+					согласовываются отдельно.
+				</p>
 			</div>
+
 		</div>
 	</section>
 
-	<!-- Блок сервиса для отдыхающих (переключаем на серый фон для ритма зебры) -->
+
+	<!-- Сервис -->
 	<section class="details-san">
 		<div class="container">
-			<h2 class="section-title">Забота о вашем отдыхе</h2>
+
+			<h2 class="section-title">
+				Удобный трансфер до санатория
+			</h2>
+
 			<div class="site-grid">
-				<div class="site-card" style="border-bottom-color: var(--brand-orange);">
-					<h4>До дверей корпуса</h4>
-					<p>Водитель доставит вас максимально близко к приемному отделению, регистратуре или нужному жилому корпусу вашего санатория.</p>
+
+				<div
+					class="site-card"
+					style="border-bottom-color: var(--brand-orange);"
+				>
+					<h3>До нужного корпуса</h3>
+
+					<p>
+						При заказе можно указать конкретный санаторий,
+						адрес или нужный корпус. Доставим непосредственно
+						к месту назначения.
+					</p>
 				</div>
-				<div class="site-card" style="border-bottom-color: var(--brand-orange);">
-					<h4>Идеальная свежесть и чистота</h4>
-					<p>Салон автомобиля всегда тщательно прибран, ухожен и проветрен перед каждой новой поездкой. В машине поддерживается комфортный климат.</p>
+
+				<div
+					class="site-card"
+					style="border-bottom-color: var(--brand-orange);"
+				>
+					<h3>Помощь с багажом</h3>
+
+					<p>
+						Поможем загрузить и выгрузить чемоданы и другие
+						вещи при посадке и прибытии.
+					</p>
 				</div>
-				<div class="site-card" style="border-bottom-color: var(--brand-orange);">
-					<h4>Ожидание и обратный путь</h4>
-					<p>Водитель доставит вас к началу туристических троп или ко входу в комплекс, подождет на парковке завершения вашей самостоятельной прогулки и вовремя привезет назад.</p>
+
+				<div
+					class="site-card"
+					style="border-bottom-color: var(--brand-orange);"
+				>
+					<h3>Поездка без пересадок</h3>
+
+					<p>
+						Прямой трансфер от указанного адреса до санатория
+						или обратно в Минск без необходимости искать
+						дополнительный транспорт.
+					</p>
 				</div>
+
 			</div>
+
 		</div>
 	</section>
 
+
+	<!-- Как заказать -->
+	<section class="booking-section">
+		<div class="container">
+
+			<h2 class="section-title">
+				Как заказать такси в санаторий
+			</h2>
+
+			<div class="booking-steps">
+
+				<div class="booking-step">
+					<div class="booking-number">1</div>
+
+					<div>
+						<h3>Назовите санаторий</h3>
+
+						<p>
+							Сообщите название санатория и откуда нужно
+							забрать пассажира.
+						</p>
+					</div>
+				</div>
+
+				<div class="booking-step">
+					<div class="booking-number">2</div>
+
+					<div>
+						<h3>Согласуем поездку</h3>
+
+						<p>
+							Определим маршрут, стоимость и удобное время
+							подачи автомобиля.
+						</p>
+					</div>
+				</div>
+
+				<div class="booking-step">
+					<div class="booking-number">3</div>
+
+					<div>
+						<h3>Встречаем и доставляем</h3>
+
+						<p>
+							Автомобиль подаётся к согласованному времени,
+							после чего пассажир едет непосредственно
+							к месту назначения.
+						</p>
+					</div>
+				</div>
+
+			</div>
+
+			<div class="booking-final">
+
+				<p>
+					Планируете поездку в санаторий Нарочи?
+				</p>
+
+				<a
+					href={`tel:+${phoneDigits}`}
+					class="btn btn-call"
+				>
+					📞 +375 (33) 351-59-26
+				</a>
+
+			</div>
+
+		</div>
+	</section>
+
+
 	<Faq />
+
 </Layout>
 
-<style>
-	.sanatii-section { padding: 60px 0; background: var(--bg-light); padding-bottom: 20px; }
-	.excursions-section { padding: 60px 0; background: #ffffff; }
-	
-	.section-subtitle { text-align: center; color: #64748B; margin-top: -30px; margin-bottom: 40px; font-size: 15px; max-width: 700px; margin-left: auto; margin-right: auto; }
-	
-	.sanatorii-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; max-width: 1000px; margin: 0 auto; }
-	.sanatorii-alert { text-align: center; max-width: 700px; margin: 40px auto 0 auto; background: #FFF8E1; border: 1px solid #FFE082; padding: 18px; border-radius: 16px; color: #B78103; font-size: 14px; line-height: 1.5; }
-	
-	.details-san { padding: 60px 0; background: var(--bg-light); }
 
-	@media (max-width: 480px) {
-		.sanatorii-grid { grid-template-columns: 1fr; }
+<style>
+
+	/* =========================================================
+	   САНАТОРИИ
+	   ========================================================= */
+
+	.sanatii-section {
+		padding: 60px 0;
+		background: var(--bg-light);
 	}
+
+	.section-subtitle {
+		text-align: center;
+		color: #64748B;
+		margin-top: -30px;
+		margin-bottom: 40px;
+		font-size: 15px;
+		line-height: 1.7;
+		max-width: 700px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.route-label {
+		display: inline-block;
+		margin-bottom: 12px;
+		padding: 5px 12px;
+		border-radius: 20px;
+		background: #FFF1E8;
+		color: var(--brand-orange-hover);
+		font-size: 13px;
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: 0.4px;
+	}
+
+
+	/* =========================================================
+	   ОСНОВНОЙ БЛОК ТРАНСФЕРА
+	   ========================================================= */
+
+	.transfer-intro {
+		max-width: 1000px;
+		margin: 0 auto 35px;
+		display: grid;
+		grid-template-columns: 1fr 280px;
+		gap: 30px;
+		align-items: center;
+		padding: 35px;
+		border-radius: 20px;
+		background: #ffffff;
+		border: 1px solid #E2E8F0;
+		box-shadow: 0 6px 25px rgba(15, 23, 42, 0.05);
+	}
+
+	.transfer-intro-text h3 {
+		color: #0F172A;
+		font-size: 27px;
+		line-height: 1.3;
+		margin-bottom: 14px;
+	}
+
+	.transfer-intro-text p {
+		color: #475569;
+		font-size: 15px;
+		line-height: 1.7;
+		margin-bottom: 10px;
+	}
+
+	.transfer-intro-text p:last-child {
+		margin-bottom: 0;
+	}
+
+	.transfer-intro-action {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: 8px;
+		padding: 25px;
+		border-radius: 16px;
+		background: var(--bg-brand-dark);
+	}
+
+	.transfer-intro-action strong {
+		color: #ffffff;
+		font-size: 18px;
+	}
+
+	.transfer-intro-action span {
+		color: #CBD5E1;
+		font-size: 13px;
+		line-height: 1.5;
+		margin-bottom: 8px;
+	}
+
+	.transfer-intro-action .btn {
+		width: 100%;
+		box-sizing: border-box;
+		text-align: center;
+	}
+
+
+	/* =========================================================
+	   КАРТОЧКИ
+	   ========================================================= */
+
+	.sanatorii-grid {
+		display: grid;
+		grid-template-columns: repeat(
+			auto-fit,
+			minmax(340px, 1fr)
+		);
+		gap: 12px;
+		max-width: 1000px;
+		margin: 0 auto;
+	}
+
+
+	/* =========================================================
+	   ОБРАТНЫЙ ТРАНСФЕР
+	   ========================================================= */
+
+	.return-transfer {
+		padding: 60px 0;
+		background: #ffffff;
+	}
+
+	.return-transfer-card {
+		max-width: 1000px;
+		margin: 0 auto;
+		display: grid;
+		grid-template-columns: 1fr 260px;
+		gap: 35px;
+		align-items: center;
+		padding: 35px;
+		border-radius: 20px;
+		background: #FFF7F2;
+		border: 1px solid #FFE2D2;
+	}
+
+	.return-transfer-card h2 {
+		color: #0F172A;
+		font-size: 27px;
+		line-height: 1.3;
+		margin-bottom: 14px;
+	}
+
+	.return-transfer-card p {
+		color: #475569;
+		font-size: 15px;
+		line-height: 1.7;
+		margin-bottom: 10px;
+	}
+
+	.return-transfer-card p:last-child {
+		margin-bottom: 0;
+	}
+
+	.return-transfer-action {
+		display: flex;
+		flex-direction: column;
+		gap: 9px;
+	}
+
+	.return-transfer-action .btn {
+		width: 100%;
+		box-sizing: border-box;
+		text-align: center;
+	}
+
+	.messenger-link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 40px;
+		border-radius: 9px;
+		color: #ffffff;
+		font-size: 13px;
+		font-weight: 800;
+		text-decoration: none;
+	}
+
+	.telegram-link {
+		background: #229ED9;
+	}
+
+	.whatsapp-link {
+		background: #25D366;
+	}
+
+	.viber-link {
+		background: #7360F2;
+	}
+
+
+	/* =========================================================
+	   СПИСОК И ИНФОРМАЦИЯ
+	   ========================================================= */
+
+	.sanatorii-list {
+		padding: 60px 0;
+		background: var(--bg-light);
+	}
+
+	.sanatorii-info-grid {
+		max-width: 1000px;
+		margin: 0 auto;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 12px;
+	}
+
+	.sanatorii-info-grid .site-card {
+		border-bottom-color: var(--brand-orange);
+	}
+
+	.sanatorii-info-grid h3 {
+		color: #0F172A;
+		font-size: 19px;
+		margin-bottom: 10px;
+	}
+
+	.sanatorii-info-grid p {
+		color: #475569;
+		font-size: 14px;
+		line-height: 1.65;
+	}
+
+
+	/* =========================================================
+	   ЭКСКУРСИИ
+	   ========================================================= */
+
+	.excursions-section {
+		padding: 60px 0;
+		background: #ffffff;
+	}
+
+	.sanatorii-alert {
+		text-align: center;
+		max-width: 700px;
+		margin: 40px auto 0;
+		background: #FFF8E1;
+		border: 1px solid #FFE082;
+		padding: 18px;
+		border-radius: 16px;
+		color: #B78103;
+		font-size: 14px;
+		line-height: 1.6;
+	}
+
+
+	/* =========================================================
+	   СЕРВИС
+	   ========================================================= */
+
+	.details-san {
+		padding: 60px 0;
+		background: var(--bg-light);
+	}
+
+
+	/* =========================================================
+	   КАК ЗАКАЗАТЬ
+	   ========================================================= */
+
+	.booking-section {
+		padding: 60px 0;
+		background: #ffffff;
+	}
+
+	.booking-steps {
+		max-width: 850px;
+		margin: 0 auto;
+		display: grid;
+		gap: 15px;
+	}
+
+	.booking-step {
+		display: grid;
+		grid-template-columns: 48px 1fr;
+		gap: 18px;
+		align-items: start;
+		padding: 22px;
+		border-radius: 15px;
+		background: var(--bg-light);
+	}
+
+	.booking-number {
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		background: var(--brand-orange);
+		color: #ffffff;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-weight: 800;
+	}
+
+	.booking-step h3 {
+		color: #0F172A;
+		font-size: 17px;
+		margin-bottom: 5px;
+	}
+
+	.booking-step p {
+		color: #475569;
+		font-size: 14px;
+		line-height: 1.6;
+	}
+
+	.booking-final {
+		margin: 35px auto 0;
+		text-align: center;
+	}
+
+	.booking-final p {
+		margin-bottom: 14px;
+		color: #334155;
+		font-size: 16px;
+		font-weight: 700;
+	}
+
+
+	/* =========================================================
+	   АДАПТИВ
+	   ========================================================= */
+
+	@media (max-width: 850px) {
+
+		.transfer-intro,
+		.return-transfer-card {
+			grid-template-columns: 1fr;
+		}
+
+		.transfer-intro-action,
+		.return-transfer-action {
+			max-width: 350px;
+		}
+
+		.sanatorii-info-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+
+	@media (max-width: 600px) {
+
+		.sanatii-section,
+		.return-transfer,
+		.sanatorii-list,
+		.excursions-section,
+		.details-san,
+		.booking-section {
+			padding: 50px 0;
+		}
+
+		.section-subtitle {
+			margin-top: -20px;
+			margin-bottom: 30px;
+		}
+
+		.transfer-intro,
+		.return-transfer-card {
+			padding: 25px;
+		}
+
+		.transfer-intro-text h3,
+		.return-transfer-card h2 {
+			font-size: 24px;
+		}
+
+		.sanatorii-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.booking-step {
+			grid-template-columns: 40px 1fr;
+			gap: 13px;
+			padding: 18px;
+		}
+	}
+
 </style>
