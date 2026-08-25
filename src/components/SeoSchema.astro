@@ -1,9 +1,22 @@
 ---
+interface Props {
+	url?: string;
+	title?: string;
+	description?: string;
+}
+
+const {
+	url,
+	title,
+	description,
+} = Astro.props;
+
 const siteUrl = "https://narochtaxi.by";
 
 const phonePrimary = "+375333515926";
 const phoneSecondary = "+375447490690";
 ---
+
 
 <script type="application/ld+json" set:html={JSON.stringify({
 	"@context": "https://schema.org",

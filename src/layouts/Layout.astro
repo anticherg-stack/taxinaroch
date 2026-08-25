@@ -1,24 +1,27 @@
 ---
 interface Props {
-	title: string;
-	description: string;
+  title: string;
+  description: string;
+  seoTitle?: string;
+  seoDescription?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, seoTitle, seoDescription } = Astro.props;
 
-const currentPath =
-	Astro.url.pathname.replace(/\/+$/, "") || "/";
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 
 const baseDomain = "https://narochtaxi.by";
 
-const canonicalURL =
-	`${baseDomain}${currentPath === "/" ? "/" : currentPath}`;
+const canonicalURL = new URL(currentPath, baseDomain).toString();
+
+const ogImage = `${baseDomain}/sunset.webp`;
 
 import TelegramIcon from "../components/icons/TelegramIcon.astro";
 import WhatsAppIcon from "../components/icons/WhatsAppIcon.astro";
 import ViberIcon from "../components/icons/ViberIcon.astro";
 import InstagramIcon from "../components/icons/InstagramIcon.astro";
 import OpenGraph from "../components/OpenGraph.astro";
+import SeoSchema from "../components/SeoSchema.astro";
 
 const telegramUrl = "https://t.me/arturkurashas";
 const whatsappUrl = "https://wa.me/375333515926";
@@ -31,774 +34,689 @@ const phoneSecondary = "375447490690";
 
 <!doctype html>
 <html lang="ru">
-	<head>
-		<meta charset="UTF-8" />
+  <head>
+    <meta charset="UTF-8" />
 
-		<meta
-			name="viewport"
-			content="width=device-width, initial-scale=1.0"
-		/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-		<title>{title}</title>
+    <title>{title}</title>
 
-		<meta
-			name="description"
-			content={description}
-		/>
+    <meta name="description" content={description} />
 
-		<link
-			rel="canonical"
-			href={canonicalURL}
-		/>
+    <link rel="canonical" href={canonicalURL} />
 
-		<meta
-			name="robots"
-			content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-		/>
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
 
-		<meta
-			name="author"
-			content="Такси Нарочь"
-		/>
+    <meta name="author" content="Такси Нарочь" />
 
-		<meta
-			name="theme-color"
-			content="#1b1e36"
-		/>
+    <meta name="theme-color" content="#1b1e36" />
 
-		<!-- Open Graph -->
-		<OpenGraph
-			title={title}
-			description={description}
-			canonicalURL={canonicalURL}
-		/>
+    <!-- Open Graph -->
+    <OpenGraph
+      title={seoTitle ?? title}
+      description={seoDescription ?? description}
+      canonicalURL={canonicalURL}
+    />
 
-		<!-- Favicon -->
-		<link
-			rel="icon"
-			type="image/x-icon"
-			href="/favicon.ico"
-		/>
+    <SeoSchema />
 
-		<link
-			rel="icon"
-			type="image/png"
-			sizes="32x32"
-			href="/favicon-32x32.png"
-		/>
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
 
-		<link
-			rel="icon"
-			type="image/png"
-			sizes="16x16"
-			href="/favicon-16x16.png"
-		/>
+    <meta name="twitter:title" content={title} />
 
-		<link
-			rel="apple-touch-icon"
-			sizes="180x180"
-			href="/apple-touch-icon.png"
-		/>
+    <meta name="twitter:description" content={description} />
 
-		<link
-			rel="manifest"
-			href="/site.webmanifest"
-		/>
+    <meta name="twitter:image" content={ogImage} />
 
-		<!-- Главная картинка -->
-		<link
-			rel="preload"
-			as="image"
-			href="/sunset.webp"
-			type="image/webp"
-			fetchpriority="high"
-		/>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
-		<!-- Шрифт -->
-		<link
-			rel="preconnect"
-			href="https://fonts.googleapis.com"
-		/>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 
-		<link
-			rel="preconnect"
-			href="https://fonts.gstatic.com"
-			crossorigin
-		/>
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 
-		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"
-		/>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-		<!-- Yandex Metrika -->
-		<script is:inline>
-			(function (m, e, t, r, i, k, a) {
-				m[i] =
-					m[i] ||
-					function () {
-						(m[i].a = m[i].a || []).push(arguments);
-					};
+    <link rel="manifest" href="/site.webmanifest" />
 
-				m[i].l = 1 * new Date();
+    <!-- Главная картинка -->
+    <link
+      rel="preload"
+      as="image"
+      href="/sunset.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
 
-				for (
-					var j = 0;
-					j < document.scripts.length;
-					j++
-				) {
-					if (document.scripts[j].src === r) {
-						return;
-					}
-				}
+    <!-- Шрифт -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
 
-				k = e.createElement(t);
-				a = e.getElementsByTagName(t)[0];
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-				k.async = 1;
-				k.src = r;
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"
+    />
 
-				a.parentNode.insertBefore(k, a);
-			})(
-				window,
-				document,
-				"script",
-				"https://mc.yandex.ru/metrika/tag.js?id=110712961",
-				"ym"
-			);
+    <!-- Yandex Metrika -->
+    <script is:inline>
+      (function (m, e, t, r, i, k, a) {
+        m[i] =
+          m[i] ||
+          function () {
+            (m[i].a = m[i].a || []).push(arguments);
+          };
 
-			ym(110712961, "init", {
-				ssr: true,
-				webvisor: true,
-				clickmap: true,
-				ecommerce: "dataLayer",
-				referrer: document.referrer,
-				url: location.href,
-				accurateTrackBounce: true,
-				trackLinks: true
-			});
-		</script>
+        m[i].l = 1 * new Date();
 
-		<noscript>
-			<div>
-				<img
-					src="https://mc.yandex.ru/watch/110712961"
-					style="position:absolute; left:-9999px;"
-					alt=""
-				/>
-			</div>
-		</noscript>
-	</head>
+        for (var j = 0; j < document.scripts.length; j++) {
+          if (document.scripts[j].src === r) {
+            return;
+          }
+        }
 
-	<body>
+        k = e.createElement(t);
+        a = e.getElementsByTagName(t)[0];
 
-		<header class="header">
-			<div class="container header-wrap">
+        k.async = 1;
+        k.src = r;
 
-				<a
-					href="/"
-					class="logo-block"
-					aria-label="Такси Нарочь — главная страница"
-				>
-					<img
-						src="/logo-new.png"
-						alt="Такси Нарочь"
-						class="logo-img"
-						width="190"
-						height="108"
-						fetchpriority="high"
-					/>
-				</a>
+        a.parentNode.insertBefore(k, a);
+      })(
+        window,
+        document,
+        "script",
+        "https://mc.yandex.ru/metrika/tag.js?id=110712961",
+        "ym",
+      );
 
-				<nav
-					class="nav"
-					aria-label="Основная навигация"
-				>
+      ym(110712961, "init", {
+        ssr: true,
+        webvisor: true,
+        clickmap: true,
+        ecommerce: "dataLayer",
+        referrer: document.referrer,
+        url: location.href,
+        accurateTrackBounce: true,
+        trackLinks: true,
+      });
+    </script>
 
-					{currentPath !== "/" && (
-						<a href="/">Главная</a>
-					)}
+    <noscript>
+      <div>
+        <img
+          src="https://mc.yandex.ru/watch/110712961"
+          style="position:absolute; left:-9999px;"
+          alt=""
+        />
+      </div>
+    </noscript>
+  </head>
 
-					{currentPath !== "/taxi-naroch-minsk" && (
-						<a href="/taxi-naroch-minsk">
-							Минск / Аэропорт
-						</a>
-					)}
+  <body>
+    <header class="header">
+      <div class="container header-wrap">
+        <a
+          href="/"
+          class="logo-block"
+          aria-label="Такси Нарочь — главная страница"
+        >
+          <img
+            src="/logo-new.png"
+            alt="Такси Нарочь"
+            class="logo-img"
+            width="190"
+            height="108"
+            fetchpriority="high"
+          />
+        </a>
 
-					{currentPath !== "/sanatorii" && (
-						<a href="/sanatorii">
-							Санатории
-						</a>
-					)}
+        <nav class="nav" aria-label="Основная навигация">
+          {currentPath !== "/" && <a href="/">Главная</a>}
 
-					{currentPath !== "/prigorod" && (
-						<a href="/prigorod">
-							Деревни / Пригород
-						</a>
-					)}
+          {
+            currentPath !== "/taxi-naroch-minsk" && (
+              <a href="/taxi-naroch-minsk">Минск / Аэропорт</a>
+            )
+          }
 
-				</nav>
+          {currentPath !== "/sanatorii" && <a href="/sanatorii">Санатории</a>}
 
-				<div class="contacts-block">
+          {
+            currentPath !== "/prigorod" && (
+              <a href="/prigorod">Деревни / Пригород</a>
+            )
+          }
+        </nav>
 
-					<div class="header-socials">
+        <div class="contacts-block">
+          <div class="header-socials">
+            <a
+              href={telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              title="Написать в Telegram"
+              aria-label="Связаться через Telegram"
+            >
+              <TelegramIcon />
+            </a>
 
-						<a
-							href={telegramUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="social-icon"
-							title="Написать в Telegram"
-							aria-label="Связаться через Telegram"
-						>
-							<TelegramIcon />
-						</a>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              title="Написать в WhatsApp"
+              aria-label="Связаться через WhatsApp"
+            >
+              <WhatsAppIcon />
+            </a>
 
-						<a
-							href={whatsappUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="social-icon"
-							title="Написать в WhatsApp"
-							aria-label="Связаться через WhatsApp"
-						>
-							<WhatsAppIcon />
-						</a>
+            <a
+              href={viberUrl}
+              class="social-icon"
+              title="Написать в Viber"
+              aria-label="Связаться через Viber"
+            >
+              <ViberIcon />
+            </a>
 
-						<a
-							href={viberUrl}
-							class="social-icon"
-							title="Написать в Viber"
-							aria-label="Связаться через Viber"
-						>
-							<ViberIcon />
-						</a>
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              title="Instagram"
+              aria-label="Наш профиль в Instagram"
+            >
+              <InstagramIcon />
+            </a>
+          </div>
 
-						<a
-							href={instagramUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="social-icon"
-							title="Instagram"
-							aria-label="Наш профиль в Instagram"
-						>
-							<InstagramIcon />
-						</a>
+          <div class="header-phones">
+            <a href={`tel:+${phonePrimary}`} class="phone">
+              +375 (33) 351-59-26
+            </a>
 
-					</div>
+            <a href={`tel:+${phoneSecondary}`} class="phone">
+              +375 (44) 749-06-90
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
 
-					<div class="header-phones">
+    <main>
+      <slot />
+    </main>
 
-						<a
-							href={`tel:+${phonePrimary}`}
-							class="phone"
-						>
-							+375 (33) 351-59-26
-						</a>
+    <footer class="footer">
+      <div class="container footer-wrap">
+        <p>
+          © {new Date().getFullYear()}
+          narochtaxi.by — такси и трансфер в Нарочи.
+        </p>
 
-						<a
-							href={`tel:+${phoneSecondary}`}
-							class="phone"
-						>
-							+375 (44) 749-06-90
-						</a>
+        <p class="footer-social-text">
+          Написать нам:
+          <a
+            href={instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-insta-link"
+          >
+            Instagram
+          </a>
+        </p>
 
-					</div>
-
-				</div>
-
-			</div>
-		</header>
-
-		<main>
-			<slot />
-		</main>
-
-		<footer class="footer">
-			<div class="container footer-wrap">
-
-				<p>
-					© {new Date().getFullYear()}
-					narochtaxi.by — такси и трансфер в Нарочи.
-				</p>
-
-				<p class="footer-social-text">
-					Написать нам:
-					<a
-						href={instagramUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="footer-insta-link"
-					>
-						Instagram
-					</a>
-				</p>
-
-				<p class="legal">
-					ИП Курашас А. УНП 693213054.
-					Зарегистрировано Мядельским РИК.
-				</p>
-
-			</div>
-		</footer>
-
-	</body>
+        <p class="legal">
+          ИП Курашас А. УНП 693213054. Зарегистрировано Мядельским РИК.
+        </p>
+      </div>
+    </footer>
+  </body>
 </html>
 
 <style is:global>
+  :root {
+    --bg-brand-dark: #1b1e36;
+    --brand-orange: #ff843d;
+    --brand-orange-hover: #e06b2b;
 
-:root {
-	--bg-brand-dark: #1b1e36;
-	--brand-orange: #ff843d;
-	--brand-orange-hover: #e06b2b;
+    --text-dark: #1e293b;
+    --text-light: #f8fafc;
 
-	--text-dark: #1e293b;
-	--text-light: #f8fafc;
+    --bg-light: #f4f6fa;
+  }
 
-	--bg-light: #f4f6fa;
-}
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-* {
-	box-sizing: border-box;
-	margin: 0;
-	padding: 0;
-}
+  html {
+    scroll-behavior: smooth;
+  }
 
-html {
-	scroll-behavior: smooth;
-}
+  body {
+    overflow-x: hidden;
 
-body {
-	overflow-x: hidden;
+    font-family: "Manrope", Arial, sans-serif;
 
-	font-family:
-		"Manrope",
-		Arial,
-		sans-serif;
+    background: #ffffff;
+    color: var(--text-dark);
 
-	background: #ffffff;
-	color: var(--text-dark);
+    line-height: 1.5;
 
-	line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-	-webkit-font-smoothing: antialiased;
-	text-rendering: optimizeLegibility;
-}
+  img {
+    max-width: 100%;
+  }
 
-img {
-	max-width: 100%;
-}
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
 
-button,
-input,
-textarea,
-select {
-	font: inherit;
-}
+  .container {
+    width: 100%;
+    max-width: 1200px;
 
-.container {
-	width: 100%;
-	max-width: 1200px;
+    margin: 0 auto;
 
-	margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
 
-	padding-left: 20px;
-	padding-right: 20px;
-}
+  /* HEADER */
 
-/* HEADER */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
 
-.header {
-	position: sticky;
-	top: 0;
-	z-index: 100;
+    background: var(--bg-brand-dark);
+    color: var(--text-light);
 
-	background: var(--bg-brand-dark);
-	color: var(--text-light);
+    padding: 12px 0;
 
-	padding: 12px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  }
 
-	box-shadow:
-		0 4px 15px rgba(0, 0, 0, 0.15);
-}
+  .header-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-.header-wrap {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
+    gap: 20px;
+  }
 
-	gap: 20px;
-}
+  .logo-block {
+    display: inline-flex;
+    align-items: center;
 
-.logo-block {
-	display: inline-flex;
-	align-items: center;
+    flex-shrink: 0;
 
-	flex-shrink: 0;
+    text-decoration: none;
+  }
 
-	text-decoration: none;
-}
+  .logo-img {
+    display: block;
+    width: 190px;
+    height: auto;
+  }
 
-.logo-img {
-	display: block;
-	width: 190px;
-	height: auto;
-}
+  /* NAV */
 
-/* NAV */
+  .nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
 
-.nav {
-	display: flex;
-	align-items: center;
-	flex-wrap: wrap;
-	gap: 18px;
-}
+  .nav a {
+    color: var(--text-light);
 
-.nav a {
-	color: var(--text-light);
+    text-decoration: none;
 
-	text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
 
-	font-size: 14px;
-	font-weight: 700;
+    transition: color 0.2s ease;
+  }
 
-	transition: color 0.2s ease;
-}
+  .nav a:hover {
+    color: var(--brand-orange);
+  }
 
-.nav a:hover {
-	color: var(--brand-orange);
-}
+  /* CONTACTS */
 
-/* CONTACTS */
+  .contacts-block {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
 
-.contacts-block {
-	display: flex;
-	align-items: center;
-	gap: 14px;
-	flex-shrink: 0;
-}
+  .header-socials {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
 
-.header-socials {
-	display: flex;
-	align-items: center;
-	gap: 7px;
-}
+  .social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-.social-icon {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
+    width: 36px;
+    height: 36px;
 
-	width: 36px;
-	height: 36px;
+    border-radius: 50%;
 
-	border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
 
-	background: rgba(255, 255, 255, 0.06);
-	border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e2e8f0;
 
-	color: #e2e8f0;
+    text-decoration: none;
 
-	text-decoration: none;
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
 
-	transition:
-		transform 0.2s ease,
-		background-color 0.2s ease,
-		border-color 0.2s ease;
-}
+  .social-icon svg {
+    width: 20px;
+    height: 20px;
+  }
 
-.social-icon svg {
-	width: 20px;
-	height: 20px;
-}
+  .social-icon:hover {
+    transform: translateY(-2px);
 
-.social-icon:hover {
-	transform: translateY(-2px);
+    background: var(--brand-orange);
+    border-color: var(--brand-orange);
 
-	background: var(--brand-orange);
-	border-color: var(--brand-orange);
+    color: #ffffff;
+  }
 
-	color: #ffffff;
-}
+  .header-phones {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
 
-.header-phones {
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
-}
+  .phone {
+    color: var(--text-light);
 
-.phone {
-	color: var(--text-light);
+    text-decoration: none;
 
-	text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
 
-	font-size: 14px;
-	font-weight: 700;
+    white-space: nowrap;
 
-	white-space: nowrap;
+    transition: color 0.2s ease;
+  }
 
-	transition: color 0.2s ease;
-}
+  .phone:hover {
+    color: var(--brand-orange);
+  }
 
-.phone:hover {
-	color: var(--brand-orange);
-}
+  /* BUTTONS */
 
-/* BUTTONS */
+  .btn {
+    display: inline-block;
 
-.btn {
-	display: inline-block;
+    padding: 16px 35px;
 
-	padding: 16px 35px;
+    border-radius: 12px;
 
-	border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
 
-	font-size: 17px;
-	font-weight: 700;
+    text-decoration: none;
 
-	text-decoration: none;
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
 
-	transition:
-		transform 0.2s ease,
-		background-color 0.2s ease,
-		box-shadow 0.2s ease;
-}
+  .btn:hover {
+    transform: translateY(-2px);
+  }
 
-.btn:hover {
-	transform: translateY(-2px);
-}
+  .btn-call {
+    background: var(--brand-orange);
+    color: #ffffff;
 
-.btn-call {
-	background: var(--brand-orange);
-	color: #ffffff;
+    box-shadow: 0 4px 15px rgba(255, 132, 61, 0.3);
+  }
 
-	box-shadow:
-		0 4px 15px rgba(255, 132, 61, 0.3);
-}
+  .btn-call:hover {
+    background: var(--brand-orange-hover);
+  }
 
-.btn-call:hover {
-	background: var(--brand-orange-hover);
-}
+  /* SECTION TITLES */
 
-/* SECTION TITLES */
+  .section-title {
+    text-align: center;
 
-.section-title {
-	text-align: center;
+    font-size: 26px;
+    font-weight: 800;
 
-	font-size: 26px;
-	font-weight: 800;
+    line-height: 1.25;
 
-	line-height: 1.25;
+    margin-bottom: 40px;
 
-	margin-bottom: 40px;
+    color: #0f172a;
 
-	color: #0f172a;
+    letter-spacing: 0.3px;
+  }
 
-	letter-spacing: 0.3px;
-}
+  .section-title::after {
+    content: "";
 
-.section-title::after {
-	content: "";
+    display: block;
 
-	display: block;
+    width: 50px;
+    height: 3px;
 
-	width: 50px;
-	height: 3px;
+    margin: 10px auto 0;
 
-	margin: 10px auto 0;
+    background: var(--brand-orange);
 
-	background: var(--brand-orange);
+    border-radius: 2px;
+  }
 
-	border-radius: 2px;
-}
+  /* GRID */
 
-/* GRID */
+  .site-grid {
+    display: grid;
 
-.site-grid {
-	display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 
-	grid-template-columns:
-		repeat(
-			auto-fit,
-			minmax(260px, 1fr)
-		);
+    gap: 25px;
+  }
 
-	gap: 25px;
-}
+  .site-card {
+    padding: 25px;
 
-.site-card {
-	padding: 25px;
+    background: #ffffff;
 
-	background: #ffffff;
+    border-radius: 16px;
 
-	border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 
-	box-shadow:
-		0 4px 15px rgba(0, 0, 0, 0.05);
+    border-bottom: 4px solid var(--bg-brand-dark);
 
-	border-bottom:
-		4px solid var(--bg-brand-dark);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
 
-	transition:
-		transform 0.2s ease,
-		box-shadow 0.2s ease;
-}
+  .site-card:hover {
+    transform: translateY(-3px);
 
-.site-card:hover {
-	transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+  }
 
-	box-shadow:
-		0 8px 20px rgba(0, 0, 0, 0.07);
-}
+  .site-card h3,
+  .site-card h4 {
+    margin-bottom: 12px;
 
-.site-card h3,
-.site-card h4 {
-	margin-bottom: 12px;
+    font-size: 18px;
+    font-weight: 700;
 
-	font-size: 18px;
-	font-weight: 700;
+    line-height: 1.35;
 
-	line-height: 1.35;
+    color: #0f172a;
+  }
 
-	color: #0f172a;
-}
+  .site-card p {
+    color: #475569;
 
-.site-card p {
-	color: #475569;
+    font-size: 14px;
 
-	font-size: 14px;
+    line-height: 1.65;
+  }
 
-	line-height: 1.65;
-}
+  /* FOOTER */
 
-/* FOOTER */
+  .footer {
+    padding: 35px 0;
 
-.footer {
-	padding: 35px 0;
+    background: var(--bg-brand-dark);
 
-	background: var(--bg-brand-dark);
+    color: #94a3b8;
 
-	color: #94a3b8;
+    font-size: 14px;
 
-	font-size: 14px;
+    text-align: center;
 
-	text-align: center;
+    border-top: 2px solid rgba(255, 132, 61, 0.2);
+  }
 
-	border-top:
-		2px solid rgba(255, 132, 61, 0.2);
-}
+  .footer-wrap {
+    display: flex;
+    flex-direction: column;
 
-.footer-wrap {
-	display: flex;
-	flex-direction: column;
+    gap: 10px;
+  }
 
-	gap: 10px;
-}
+  .footer .legal {
+    color: #ffffff;
+    font-weight: 600;
+  }
 
-.footer .legal {
-	color: #ffffff;
-	font-weight: 600;
-}
+  .footer-social-text {
+    color: #94a3b8;
+  }
 
-.footer-social-text {
-	color: #94a3b8;
-}
+  .footer-insta-link {
+    color: var(--brand-orange);
 
-.footer-insta-link {
-	color: var(--brand-orange);
+    font-weight: 700;
 
-	font-weight: 700;
+    text-decoration: none;
+  }
 
-	text-decoration: none;
-}
+  .footer-insta-link:hover {
+    color: #ffffff;
+  }
 
-.footer-insta-link:hover {
-	color: #ffffff;
-}
+  /* MOBILE */
 
-/* MOBILE */
+  @media (max-width: 900px) {
+    .header-wrap {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
 
-@media (max-width: 900px) {
+    .logo-block {
+      width: 100%;
+      justify-content: center;
+    }
 
-	.header-wrap {
-		flex-wrap: wrap;
-		justify-content: center;
-	}
+    .nav {
+      justify-content: center;
+    }
 
-	.logo-block {
-		width: 100%;
-		justify-content: center;
-	}
+    .contacts-block {
+      justify-content: center;
+    }
+  }
 
-	.nav {
-		justify-content: center;
-	}
+  @media (max-width: 600px) {
+    .container {
+      padding-left: 15px;
+      padding-right: 15px;
+    }
 
-	.contacts-block {
-		justify-content: center;
-	}
+    .header {
+      position: relative;
+      padding: 10px 0;
+    }
 
-}
+    .logo-img {
+      width: 160px;
+    }
 
-@media (max-width: 600px) {
+    .nav {
+      width: 100%;
 
-	.container {
-		padding-left: 15px;
-		padding-right: 15px;
-	}
+      gap: 8px 14px;
 
-	.header {
-		position: relative;
-		padding: 10px 0;
-	}
+      justify-content: center;
+    }
 
-	.logo-img {
-		width: 160px;
-	}
+    .nav a {
+      font-size: 13px;
+    }
 
-	.nav {
-		width: 100%;
+    .contacts-block {
+      width: 100%;
 
-		gap: 8px 14px;
+      flex-direction: column;
 
-		justify-content: center;
-	}
+      gap: 8px;
+    }
 
-	.nav a {
-		font-size: 13px;
-	}
+    .header-phones {
+      align-items: center;
+    }
 
-	.contacts-block {
-		width: 100%;
+    .phone {
+      font-size: 14px;
+    }
 
-		flex-direction: column;
+    .section-title {
+      font-size: 23px;
+      margin-bottom: 30px;
+    }
 
-		gap: 8px;
-	}
+    .site-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
 
-	.header-phones {
-		align-items: center;
-	}
-
-	.phone {
-		font-size: 14px;
-	}
-
-	.section-title {
-		font-size: 23px;
-		margin-bottom: 30px;
-	}
-
-	.site-grid {
-		grid-template-columns: 1fr;
-		gap: 18px;
-	}
-
-	.btn {
-		padding: 14px 24px;
-		font-size: 16px;
-	}
-
-}
-
+    .btn {
+      padding: 14px 24px;
+      font-size: 16px;
+    }
+  }
 </style>

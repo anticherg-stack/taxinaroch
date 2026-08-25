@@ -1,0 +1,690 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Faq from "../components/Faq.astro";
+import Hero from "../components/Hero.astro";
+import { routePages } from "../data/routePages";
+
+export function getStaticPaths() {
+	return routePages.map((route) => ({
+		params: {
+			slug: route.slug,
+		},
+		props: {
+			route,
+		},
+	}));
+}
+
+const { route } = Astro.props;
+
+const phoneDigits = "375333515926";
+---
+
+<Layout
+	title={route.title}
+	description={route.description}
+	seoTitle={route.seoTitle}
+	seoDescription={route.seoDescription}
+>
+
+	<!-- =====================================================
+	     HERO
+	     ===================================================== -->
+
+	<Hero
+		badge={route.badge}
+		title={route.heroTitle}
+		description={route.heroDescription}
+	/>
+
+
+	<!-- =====================================================
+	     ОСНОВНОЙ МАРШРУТ
+	     ===================================================== -->
+
+	<section class="main-route">
+		<div class="container">
+
+			<h2 class="section-title">
+				{route.routeTitle}
+			</h2>
+
+			<div class="route-main-card">
+
+				<div class="route-info">
+
+					<div class="route-label">
+						{route.routeLabel}
+					</div>
+
+					<h3>
+						{route.routeTitle}
+					</h3>
+
+					<p>
+						{route.routeDescription}
+					</p>
+
+					<ul class="route-benefits">
+						<li>✓ Поездка без пересадок</li>
+						<li>✓ Стоимость согласовывается заранее</li>
+						<li>✓ Помощь с багажом</li>
+						<li>✓ Заказ заранее</li>
+					</ul>
+
+				</div>
+
+
+				<div class="route-price-box">
+
+					<span class="price-label">
+						Стоимость поездки
+					</span>
+
+					<strong class="route-price">
+						{route.price}
+					</strong>
+
+					<span
+						class="price-description"
+						set:html={route.priceDescription}
+					></span>
+
+					<a
+						href={`tel:+${phoneDigits}`}
+						class="btn btn-call route-button"
+						aria-label={`Позвонить и заказать ${route.title}`}
+					>
+						📞 Заказать такси
+					</a>
+
+				</div>
+
+			</div>
+
+			<p class="route-note">
+				Точная стоимость зависит от адреса подачи и назначения.
+				Перед поездкой согласуем цену и время подачи автомобиля.
+			</p>
+
+		</div>
+	</section>
+
+
+	<!-- =====================================================
+	     ИНФОРМАЦИЯ О НАПРАВЛЕНИИ
+	     ===================================================== -->
+
+	<section class="transfer-destinations">
+		<div class="container">
+
+			<h2 class="section-title">
+				О трансфере
+			</h2>
+
+			<div class="destination-single">
+
+				<div class="destination-card site-card">
+
+					<div class="destination-icon">
+						{route.icon ?? "🚕"}
+					</div>
+
+					<h3>
+						{route.destinationTitle}
+					</h3>
+
+					<p>
+						{route.destinationDescription}
+					</p>
+
+					<div class="destination-price">
+						{route.price}
+					</div>
+
+					<a
+						href={`tel:+${phoneDigits}`}
+						class="destination-link"
+						aria-label={`Заказать ${route.title}`}
+					>
+						Заказать трансфер →
+					</a>
+
+				</div>
+
+			</div>
+
+		</div>
+	</section>
+
+
+	<!-- =====================================================
+	     КАК ПРОХОДИТ ПОЕЗДКА
+	     ===================================================== -->
+
+	<section class="trip-details">
+		<div class="container">
+
+			<h2 class="section-title">
+				Как проходит поездка
+			</h2>
+
+			<div class="steps">
+
+				{route.steps.map((step, index) => (
+
+					<div class="step">
+
+						<div class="step-number">
+							{index + 1}
+						</div>
+
+						<div>
+							<h3>
+								{step.title}
+							</h3>
+
+							<p>
+								{step.description}
+							</p>
+						</div>
+
+					</div>
+
+				))}
+
+			</div>
+
+		</div>
+	</section>
+
+
+	<!-- =====================================================
+	     СЕРВИС
+	     ===================================================== -->
+
+	<section class="details">
+		<div class="container">
+
+			<h2 class="section-title">
+				Сервис во время поездки
+			</h2>
+
+			<div class="site-grid">
+
+				{route.service.map((item) => (
+
+					<div class="site-card service-card">
+
+						<h3>
+							{item.title}
+						</h3>
+
+						<p>
+							{item.description}
+						</p>
+
+					</div>
+
+				))}
+
+			</div>
+
+		</div>
+	</section>
+
+
+	<!-- =====================================================
+	     CTA
+	     ===================================================== -->
+
+	<section class="final-cta">
+		<div class="container">
+
+			<div class="final-cta-content">
+
+				<h2>
+					{route.ctaTitle}
+				</h2>
+
+				<p>
+					{route.ctaDescription}
+				</p>
+
+				<a
+					href={`tel:+${phoneDigits}`}
+					class="btn btn-call final-button"
+				>
+					📞 +375 (33) 351-59-26
+				</a>
+
+			</div>
+
+		</div>
+	</section>
+
+
+	<Faq />
+
+</Layout>
+
+
+<style>
+
+	/* =========================================================
+	   ОСНОВНОЙ МАРШРУТ
+	   ========================================================= */
+
+	.main-route {
+		padding: 65px 0;
+		background: #ffffff;
+	}
+
+	.route-main-card {
+		max-width: 1000px;
+		margin: 0 auto;
+
+		display: grid;
+		grid-template-columns: 1fr 320px;
+
+		background: #ffffff;
+
+		border-radius: 20px;
+		overflow: hidden;
+
+		box-shadow:
+			0 8px 30px rgba(15, 23, 42, 0.08);
+
+		border: 1px solid #e2e8f0;
+	}
+
+	.route-info {
+		padding: 40px;
+	}
+
+	.route-label {
+		display: inline-block;
+
+		margin-bottom: 12px;
+
+		padding: 5px 12px;
+
+		border-radius: 20px;
+
+		background: #fff1e8;
+
+		color: var(--brand-orange-hover);
+
+		font-size: 13px;
+		font-weight: 800;
+
+		text-transform: uppercase;
+
+		letter-spacing: 0.4px;
+	}
+
+	.route-info h3 {
+		font-size: 30px;
+		line-height: 1.2;
+
+		color: #0f172a;
+
+		margin-bottom: 18px;
+	}
+
+	.route-info > p {
+		color: #475569;
+
+		font-size: 16px;
+		line-height: 1.7;
+
+		max-width: 700px;
+	}
+
+	.route-benefits {
+		list-style: none;
+
+		margin-top: 25px;
+
+		display: grid;
+
+		grid-template-columns:
+			repeat(2, minmax(0, 1fr));
+
+		gap: 12px 20px;
+	}
+
+	.route-benefits li {
+		color: #334155;
+
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+
+	/* =========================================================
+	   ЦЕНА
+	   ========================================================= */
+
+	.route-price-box {
+		padding: 40px 30px;
+
+		background: var(--bg-brand-dark);
+
+		color: #ffffff;
+
+		display: flex;
+		flex-direction: column;
+
+		align-items: center;
+		justify-content: center;
+
+		text-align: center;
+	}
+
+	.price-label {
+		font-size: 14px;
+		color: #cbd5e1;
+		margin-bottom: 8px;
+	}
+
+	.route-price {
+		display: block;
+
+		font-size: 36px;
+		line-height: 1;
+
+		color: var(--brand-orange);
+
+		margin-bottom: 15px;
+	}
+
+	.price-description {
+		color: #cbd5e1;
+
+		font-size: 14px;
+		line-height: 1.7;
+
+		margin-bottom: 25px;
+	}
+
+	.route-button {
+		width: 100%;
+
+		text-align: center;
+
+		font-size: 15px;
+
+		padding: 14px 20px;
+	}
+
+	.route-note {
+		max-width: 800px;
+
+		margin: 18px auto 0;
+
+		text-align: center;
+
+		color: #64748b;
+
+		font-size: 13px;
+		line-height: 1.6;
+	}
+
+
+	/* =========================================================
+	   НАПРАВЛЕНИЕ
+	   ========================================================= */
+
+	.transfer-destinations {
+		padding: 65px 0;
+		background: var(--bg-light);
+	}
+
+	.destination-single {
+		max-width: 650px;
+		margin: 0 auto;
+	}
+
+	.destination-card {
+		position: relative;
+
+		border-bottom-color:
+			var(--brand-orange);
+	}
+
+	.destination-icon {
+		font-size: 30px;
+		margin-bottom: 15px;
+	}
+
+	.destination-card h3 {
+		font-size: 22px;
+		line-height: 1.35;
+
+		margin-bottom: 12px;
+
+		color: #0f172a;
+	}
+
+	.destination-card p {
+		color: #475569;
+
+		font-size: 15px;
+		line-height: 1.7;
+	}
+
+	.destination-price {
+		margin-top: 20px;
+
+		font-size: 18px;
+		font-weight: 800;
+
+		color: #0f172a;
+	}
+
+	.destination-link {
+		display: inline-block;
+
+		margin-top: 15px;
+
+		color: var(--brand-orange-hover);
+
+		font-size: 14px;
+		font-weight: 800;
+
+		text-decoration: none;
+	}
+
+	.destination-link:hover {
+		color: var(--brand-orange);
+	}
+
+
+	/* =========================================================
+	   ЭТАПЫ
+	   ========================================================= */
+
+	.trip-details {
+		padding: 65px 0;
+		background: #ffffff;
+	}
+
+	.steps {
+		max-width: 850px;
+
+		margin: 0 auto;
+
+		display: grid;
+		gap: 20px;
+	}
+
+	.step {
+		display: grid;
+
+		grid-template-columns: 50px 1fr;
+
+		gap: 20px;
+
+		align-items: start;
+
+		padding: 25px;
+
+		border-radius: 16px;
+
+		background: var(--bg-light);
+	}
+
+	.step-number {
+		width: 42px;
+		height: 42px;
+
+		border-radius: 50%;
+
+		background: var(--brand-orange);
+
+		color: #ffffff;
+
+		display: flex;
+
+		align-items: center;
+		justify-content: center;
+
+		font-weight: 800;
+	}
+
+	.step h3 {
+		font-size: 18px;
+
+		color: #0f172a;
+
+		margin-bottom: 6px;
+	}
+
+	.step p {
+		color: #475569;
+
+		font-size: 14px;
+		line-height: 1.6;
+	}
+
+
+	/* =========================================================
+	   СЕРВИС
+	   ========================================================= */
+
+	.details {
+		padding: 65px 0;
+		background: var(--bg-light);
+	}
+
+	.service-card {
+		border-bottom-color:
+			var(--brand-orange);
+	}
+
+
+	/* =========================================================
+	   CTA
+	   ========================================================= */
+
+	.final-cta {
+		padding: 65px 0;
+
+		background: var(--bg-brand-dark);
+
+		color: #ffffff;
+	}
+
+	.final-cta-content {
+		max-width: 750px;
+
+		margin: 0 auto;
+
+		text-align: center;
+	}
+
+	.final-cta h2 {
+		font-size: 30px;
+		line-height: 1.25;
+
+		margin-bottom: 15px;
+	}
+
+	.final-cta p {
+		color: #cbd5e1;
+
+		font-size: 16px;
+		line-height: 1.6;
+
+		margin-bottom: 28px;
+	}
+
+	.final-button {
+		font-size: 16px;
+	}
+
+
+	/* =========================================================
+	   АДАПТИВ
+	   ========================================================= */
+
+	@media (max-width: 800px) {
+
+		.route-main-card {
+			grid-template-columns: 1fr;
+		}
+
+		.route-info {
+			padding: 30px 25px;
+		}
+
+		.route-price-box {
+			padding: 30px 25px;
+		}
+
+		.route-benefits {
+			grid-template-columns: 1fr;
+		}
+
+	}
+
+
+	@media (max-width: 600px) {
+
+		.main-route,
+		.transfer-destinations,
+		.trip-details,
+		.details,
+		.final-cta {
+			padding: 50px 0;
+		}
+
+		.route-info h3 {
+			font-size: 25px;
+		}
+
+		.route-price {
+			font-size: 32px;
+		}
+
+		.step {
+			grid-template-columns: 42px 1fr;
+
+			gap: 14px;
+
+			padding: 20px;
+		}
+
+		.step-number {
+			width: 38px;
+			height: 38px;
+		}
+
+		.final-cta h2 {
+			font-size: 25px;
+		}
+
+	}
+
+</style>
